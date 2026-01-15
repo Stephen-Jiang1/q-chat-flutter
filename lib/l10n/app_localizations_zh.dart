@@ -1,0 +1,893 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'q-chat';
+
+  @override
+  String get homeTitle => '首页';
+
+  @override
+  String get homeRegionHk => '港股';
+
+  @override
+  String get homeRegionUs => '美股';
+
+  @override
+  String get homeDataTitle => '数据偏好';
+
+  @override
+  String get homeInputPlaceholder => '输入你的问题…';
+
+  @override
+  String get homeDisclaimer => '以上内容仅供参考，不构成任何投资建议。';
+
+  @override
+  String homeDailyAttempts(String value) {
+    return '今日剩余次数：$value';
+  }
+
+  @override
+  String get strategyCardFooter => '每分钟评估一次';
+
+  @override
+  String get strategyActionQuickTest => '快速测试';
+
+  @override
+  String get strategyActionLiveTrade => '实盘交易';
+
+  @override
+  String get strategyActionPaperTrade => '模拟交易';
+
+  @override
+  String get strategyActionEdit => '编辑';
+
+  @override
+  String strategySharesOnlyFormat(int count) {
+    return '$count 股';
+  }
+
+  @override
+  String technicalIndicatorTitle(String stock) {
+    return '$stock 技术指标';
+  }
+
+  @override
+  String supportResistanceTitle(String stock) {
+    return '$stock的支撑/压力位';
+  }
+
+  @override
+  String get supportResistanceDefinitionLabel => '定义';
+
+  @override
+  String get supportResistanceDefinitionSupport =>
+      '支撑位是指股价下跌过程中可能遇到的支撑，从而出现价格止跌回稳的价位。';
+
+  @override
+  String get supportResistanceDefinitionResistance =>
+      '压力位是指股价上涨过程中可能遇到压力，从而出现价格反转下跌的价位。';
+
+  @override
+  String supportResistanceResistanceLevel(int level) {
+    return '压力位 $level';
+  }
+
+  @override
+  String supportResistanceSupportLevel(int level) {
+    return '支撑位 $level';
+  }
+
+  @override
+  String get authLoginOrSignUp => '登录或注册';
+
+  @override
+  String get authLogin => '登录';
+
+  @override
+  String get authEmailLabel => '我的邮箱';
+
+  @override
+  String get authEmailHint => '请输入邮箱地址';
+
+  @override
+  String get authPasswordLabel => '我的密码';
+
+  @override
+  String get authPasswordHint => '请输入密码';
+
+  @override
+  String get authBackToSignUp => '返回注册';
+
+  @override
+  String get authForgotPassword => '忘记密码？';
+
+  @override
+  String get authInvalidEmail => '请输入有效邮箱';
+
+  @override
+  String get authPasswordEmpty => '请输入密码';
+
+  @override
+  String get authServerError => '服务器错误';
+
+  @override
+  String get authTooManyRequests => '操作过于频繁，请稍后再试';
+
+  @override
+  String get authSendCodeFailed => '发送验证码失败';
+
+  @override
+  String get authLoginSuccess => '登录成功';
+
+  @override
+  String get authLoggedInStatus => '已登录';
+
+  @override
+  String get authNotLoggedInStatus => '未登录';
+
+  @override
+  String authOpenLinkStub(String url) {
+    return '打开链接：$url（暂未接入）';
+  }
+
+  @override
+  String get authAgreementNeedConfirm => '请先阅读并同意用户协议与隐私政策';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get commonAgree => '同意';
+
+  @override
+  String get commonOk => '确定';
+
+  @override
+  String get commonSubmit => '提交';
+
+  @override
+  String get commonSuccess => '成功';
+
+  @override
+  String get errorEmptyCode => '请输入验证码';
+
+  @override
+  String get errorEmptyPassword => '请输入密码';
+
+  @override
+  String get authCardTitle => '登录或注册账号';
+
+  @override
+  String get authCardSubtitle => '解锁专业交易';
+
+  @override
+  String get authOr => '或';
+
+  @override
+  String get authWeChat => '微信';
+
+  @override
+  String get authGoogle => 'Google';
+
+  @override
+  String get authFacebook => 'Facebook';
+
+  @override
+  String get authApple => 'Apple';
+
+  @override
+  String get authAgreementPrefix => '我已阅读并同意';
+
+  @override
+  String get authAgreementAnd => '和';
+
+  @override
+  String get authUserAgreement => '《用户协议》';
+
+  @override
+  String get authPrivacyPolicy => '《隐私政策》';
+
+  @override
+  String get verifyEmailTitle => '验证邮箱';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '6 位验证码已发送至\n$email。请在 30 分钟内输入。';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '验证码';
+
+  @override
+  String get verifyEmailNext => '下一步';
+
+  @override
+  String get verifyEmailNeed6Digits => '请输入 6 位验证码';
+
+  @override
+  String get verifyEmailDidNotReceive => '没有收到验证码？';
+
+  @override
+  String get verifyEmailDidNotReceiveHint => '如果长时间未收到验证码，请稍后重试或检查垃圾邮件。';
+
+  @override
+  String get verifyEmailVerifySuccessStub => '验证码验证成功';
+
+  @override
+  String verifyEmailCodeSentSeconds(int seconds) {
+    return '已发送 ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailGetCode => '获取验证码';
+
+  @override
+  String get forgotPasswordMailboxTitle => '忘记密码';
+
+  @override
+  String get forgotPasswordMailboxDesc =>
+      '如果系统找到有效的邮箱地址，我们会向您发送重置密码邮件。\n请点击邮件中的链接重置密码。';
+
+  @override
+  String get forgotPasswordBackToLogin => '返回登录';
+
+  @override
+  String get resetPasswordTitle => '输入验证码与新密码';
+
+  @override
+  String get resetPasswordCodePlaceholder => '验证码';
+
+  @override
+  String get resetPasswordNewPasswordPlaceholder => '新密码';
+
+  @override
+  String get resetPasswordSuccess => '密码重置成功。';
+
+  @override
+  String get registerPasswordTitle => '创建密码';
+
+  @override
+  String get registerPasswordLabel => '密码';
+
+  @override
+  String get registerPasswordHint => '请输入密码';
+
+  @override
+  String get registerPasswordRuleLength => '8-128 位';
+
+  @override
+  String get registerPasswordRuleNumber => '包含数字';
+
+  @override
+  String get registerPasswordRuleUpper => '包含大写字母';
+
+  @override
+  String get registerPasswordNext => '下一步';
+
+  @override
+  String get registerPasswordInvalid => '请输入有效密码';
+
+  @override
+  String get registerNameTitle => '填写姓名';
+
+  @override
+  String get registerNameFirst => '名';
+
+  @override
+  String get registerNameLast => '姓';
+
+  @override
+  String get registerNameNext => '下一步';
+
+  @override
+  String get registerErrorFailed => '注册失败，请稍后重试';
+
+  @override
+  String get registerSuccessTitle => '注册成功';
+
+  @override
+  String get registerSuccessDesc => '账号创建成功';
+
+  @override
+  String get registerSuccessCta => '开始使用';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hans`).
+class AppLocalizationsZhHans extends AppLocalizationsZh {
+  AppLocalizationsZhHans() : super('zh_Hans');
+
+  @override
+  String get appTitle => 'q-chat';
+
+  @override
+  String get homeTitle => '首页';
+
+  @override
+  String get homeRegionHk => '港股';
+
+  @override
+  String get homeRegionUs => '美股';
+
+  @override
+  String get homeDataTitle => '数据偏好';
+
+  @override
+  String get homeInputPlaceholder => '输入你的问题…';
+
+  @override
+  String get homeDisclaimer => '以上内容仅供参考，不构成任何投资建议。';
+
+  @override
+  String homeDailyAttempts(String value) {
+    return '今日剩余次数：$value';
+  }
+
+  @override
+  String get strategyCardFooter => '每分钟评估一次';
+
+  @override
+  String get strategyActionQuickTest => '快速测试';
+
+  @override
+  String get strategyActionLiveTrade => '实盘交易';
+
+  @override
+  String get strategyActionPaperTrade => '模拟交易';
+
+  @override
+  String get strategyActionEdit => '编辑';
+
+  @override
+  String strategySharesOnlyFormat(int count) {
+    return '$count 股';
+  }
+
+  @override
+  String technicalIndicatorTitle(String stock) {
+    return '$stock 技术指标';
+  }
+
+  @override
+  String supportResistanceTitle(String stock) {
+    return '$stock的支撑/压力位';
+  }
+
+  @override
+  String get supportResistanceDefinitionLabel => '定义';
+
+  @override
+  String get supportResistanceDefinitionSupport =>
+      '支撑位是指股价下跌过程中可能遇到的支撑，从而出现价格止跌回稳的价位。';
+
+  @override
+  String get supportResistanceDefinitionResistance =>
+      '压力位是指股价上涨过程中可能遇到压力，从而出现价格反转下跌的价位。';
+
+  @override
+  String supportResistanceResistanceLevel(int level) {
+    return '压力位 $level';
+  }
+
+  @override
+  String supportResistanceSupportLevel(int level) {
+    return '支撑位 $level';
+  }
+
+  @override
+  String get authLoginOrSignUp => '登录或注册';
+
+  @override
+  String get authLogin => '登录';
+
+  @override
+  String get authEmailLabel => '我的邮箱';
+
+  @override
+  String get authEmailHint => '请输入邮箱地址';
+
+  @override
+  String get authPasswordLabel => '我的密码';
+
+  @override
+  String get authPasswordHint => '请输入密码';
+
+  @override
+  String get authBackToSignUp => '返回注册';
+
+  @override
+  String get authForgotPassword => '忘记密码？';
+
+  @override
+  String get authInvalidEmail => '请输入有效邮箱';
+
+  @override
+  String get authPasswordEmpty => '请输入密码';
+
+  @override
+  String get authServerError => '服务器错误';
+
+  @override
+  String get authTooManyRequests => '操作过于频繁，请稍后再试';
+
+  @override
+  String get authSendCodeFailed => '发送验证码失败';
+
+  @override
+  String get authLoginSuccess => '登录成功';
+
+  @override
+  String get authLoggedInStatus => '已登录';
+
+  @override
+  String get authNotLoggedInStatus => '未登录';
+
+  @override
+  String authOpenLinkStub(String url) {
+    return '打开链接：$url（暂未接入）';
+  }
+
+  @override
+  String get authAgreementNeedConfirm => '请先阅读并同意用户协议与隐私政策';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get commonAgree => '同意';
+
+  @override
+  String get commonOk => '确定';
+
+  @override
+  String get commonSubmit => '提交';
+
+  @override
+  String get commonSuccess => '成功';
+
+  @override
+  String get errorEmptyCode => '请输入验证码';
+
+  @override
+  String get errorEmptyPassword => '请输入密码';
+
+  @override
+  String get authCardTitle => '登录或注册账号';
+
+  @override
+  String get authCardSubtitle => '解锁专业交易';
+
+  @override
+  String get authOr => '或';
+
+  @override
+  String get authWeChat => '微信';
+
+  @override
+  String get authGoogle => 'Google';
+
+  @override
+  String get authFacebook => 'Facebook';
+
+  @override
+  String get authApple => 'Apple';
+
+  @override
+  String get authAgreementPrefix => '我已阅读并同意';
+
+  @override
+  String get authAgreementAnd => '和';
+
+  @override
+  String get authUserAgreement => '《用户协议》';
+
+  @override
+  String get authPrivacyPolicy => '《隐私政策》';
+
+  @override
+  String get verifyEmailTitle => '验证邮箱';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '6 位验证码已发送至\n$email。请在 30 分钟内输入。';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '验证码';
+
+  @override
+  String get verifyEmailNext => '下一步';
+
+  @override
+  String get verifyEmailNeed6Digits => '请输入 6 位验证码';
+
+  @override
+  String get verifyEmailDidNotReceive => '没有收到验证码？';
+
+  @override
+  String get verifyEmailDidNotReceiveHint => '如果长时间未收到验证码，请稍后重试或检查垃圾邮件。';
+
+  @override
+  String get verifyEmailVerifySuccessStub => '验证码验证成功';
+
+  @override
+  String verifyEmailCodeSentSeconds(int seconds) {
+    return '已发送 ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailGetCode => '获取验证码';
+
+  @override
+  String get forgotPasswordMailboxTitle => '忘记密码';
+
+  @override
+  String get forgotPasswordMailboxDesc =>
+      '如果系统找到有效的邮箱地址，我们会向您发送重置密码邮件。\n请点击邮件中的链接重置密码。';
+
+  @override
+  String get forgotPasswordBackToLogin => '返回登录';
+
+  @override
+  String get resetPasswordTitle => '输入验证码与新密码';
+
+  @override
+  String get resetPasswordCodePlaceholder => '验证码';
+
+  @override
+  String get resetPasswordNewPasswordPlaceholder => '新密码';
+
+  @override
+  String get resetPasswordSuccess => '密码重置成功。';
+
+  @override
+  String get registerPasswordTitle => '创建密码';
+
+  @override
+  String get registerPasswordLabel => '密码';
+
+  @override
+  String get registerPasswordHint => '请输入密码';
+
+  @override
+  String get registerPasswordRuleLength => '8-128 位';
+
+  @override
+  String get registerPasswordRuleNumber => '包含数字';
+
+  @override
+  String get registerPasswordRuleUpper => '包含大写字母';
+
+  @override
+  String get registerPasswordNext => '下一步';
+
+  @override
+  String get registerPasswordInvalid => '请输入有效密码';
+
+  @override
+  String get registerNameTitle => '填写姓名';
+
+  @override
+  String get registerNameFirst => '名';
+
+  @override
+  String get registerNameLast => '姓';
+
+  @override
+  String get registerNameNext => '下一步';
+
+  @override
+  String get registerErrorFailed => '注册失败，请稍后重试';
+
+  @override
+  String get registerSuccessTitle => '注册成功';
+
+  @override
+  String get registerSuccessDesc => '账号创建成功';
+
+  @override
+  String get registerSuccessCta => '开始使用';
+}
+
+/// The translations for Chinese, as used in Hong Kong, using the Han script (`zh_Hant_HK`).
+class AppLocalizationsZhHantHk extends AppLocalizationsZh {
+  AppLocalizationsZhHantHk() : super('zh_Hant_HK');
+
+  @override
+  String get appTitle => 'q-chat';
+
+  @override
+  String get homeTitle => '首頁';
+
+  @override
+  String get homeRegionHk => '港股';
+
+  @override
+  String get homeRegionUs => '美股';
+
+  @override
+  String get homeDataTitle => '數據偏好';
+
+  @override
+  String get homeInputPlaceholder => '輸入你的問題…';
+
+  @override
+  String get homeDisclaimer => '以上內容僅供參考，不構成任何投資建議。';
+
+  @override
+  String homeDailyAttempts(String value) {
+    return '今日剩餘次數：$value';
+  }
+
+  @override
+  String get strategyCardFooter => '每分鐘評估一次';
+
+  @override
+  String get strategyActionQuickTest => '快速測試';
+
+  @override
+  String get strategyActionLiveTrade => '實盤交易';
+
+  @override
+  String get strategyActionPaperTrade => '模擬交易';
+
+  @override
+  String get strategyActionEdit => '編輯';
+
+  @override
+  String strategySharesOnlyFormat(int count) {
+    return '$count 股';
+  }
+
+  @override
+  String technicalIndicatorTitle(String stock) {
+    return '$stock 技術指標';
+  }
+
+  @override
+  String supportResistanceTitle(String stock) {
+    return '$stock的支撐/壓力位';
+  }
+
+  @override
+  String get supportResistanceDefinitionLabel => '定義';
+
+  @override
+  String get supportResistanceDefinitionSupport =>
+      '支撐位是指股價下跌過程中可能遇到的支撐，從而出現價格止跌回穩的價位。';
+
+  @override
+  String get supportResistanceDefinitionResistance =>
+      '壓力位是指股價上漲過程中可能遇到壓力，從而出現價格反轉下跌的價位。';
+
+  @override
+  String supportResistanceResistanceLevel(int level) {
+    return '壓力位 $level';
+  }
+
+  @override
+  String supportResistanceSupportLevel(int level) {
+    return '支撐位 $level';
+  }
+
+  @override
+  String get authLoginOrSignUp => '登入或註冊';
+
+  @override
+  String get authLogin => '登入';
+
+  @override
+  String get authEmailLabel => '我的電郵';
+
+  @override
+  String get authEmailHint => '請輸入電郵地址';
+
+  @override
+  String get authPasswordLabel => '我的密碼';
+
+  @override
+  String get authPasswordHint => '請輸入密碼';
+
+  @override
+  String get authBackToSignUp => '返回註冊';
+
+  @override
+  String get authForgotPassword => '忘記密碼？';
+
+  @override
+  String get authInvalidEmail => '請輸入有效電郵';
+
+  @override
+  String get authPasswordEmpty => '請輸入密碼';
+
+  @override
+  String get authServerError => '伺服器錯誤';
+
+  @override
+  String get authTooManyRequests => '操作過於頻繁，請稍後再試';
+
+  @override
+  String get authSendCodeFailed => '發送驗證碼失敗';
+
+  @override
+  String get authLoginSuccess => '登入成功';
+
+  @override
+  String get authLoggedInStatus => '已登入';
+
+  @override
+  String get authNotLoggedInStatus => '未登入';
+
+  @override
+  String authOpenLinkStub(String url) {
+    return '打開連結：$url（暫未接入）';
+  }
+
+  @override
+  String get authAgreementNeedConfirm => '請先閱讀並同意用戶協議與私隱政策';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get commonAgree => '同意';
+
+  @override
+  String get commonOk => '確定';
+
+  @override
+  String get commonSubmit => '提交';
+
+  @override
+  String get commonSuccess => '成功';
+
+  @override
+  String get errorEmptyCode => '請輸入驗證碼';
+
+  @override
+  String get errorEmptyPassword => '請輸入密碼';
+
+  @override
+  String get authCardTitle => '登入或註冊帳號';
+
+  @override
+  String get authCardSubtitle => '解鎖專業交易';
+
+  @override
+  String get authOr => '或';
+
+  @override
+  String get authWeChat => '微信';
+
+  @override
+  String get authGoogle => 'Google';
+
+  @override
+  String get authFacebook => 'Facebook';
+
+  @override
+  String get authApple => 'Apple';
+
+  @override
+  String get authAgreementPrefix => '我已閱讀並同意';
+
+  @override
+  String get authAgreementAnd => '和';
+
+  @override
+  String get authUserAgreement => '《用戶協議》';
+
+  @override
+  String get authPrivacyPolicy => '《私隱政策》';
+
+  @override
+  String get verifyEmailTitle => '驗證電郵';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '6 位驗證碼已發送至\n$email。請於 30 分鐘內輸入。';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '驗證碼';
+
+  @override
+  String get verifyEmailNext => '下一步';
+
+  @override
+  String get verifyEmailNeed6Digits => '請輸入 6 位驗證碼';
+
+  @override
+  String get verifyEmailDidNotReceive => '未收到驗證碼？';
+
+  @override
+  String get verifyEmailDidNotReceiveHint => '如長時間未收到驗證碼，請稍後再試或檢查垃圾郵件。';
+
+  @override
+  String get verifyEmailVerifySuccessStub => '驗證碼驗證成功';
+
+  @override
+  String verifyEmailCodeSentSeconds(int seconds) {
+    return '已發送 ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailGetCode => '獲取驗證碼';
+
+  @override
+  String get forgotPasswordMailboxTitle => '忘記密碼';
+
+  @override
+  String get forgotPasswordMailboxDesc =>
+      '如系統找到有效的電郵地址，我們會向您發送重置密碼電郵。\n請點擊電郵中的連結重置密碼。';
+
+  @override
+  String get forgotPasswordBackToLogin => '返回登入';
+
+  @override
+  String get resetPasswordTitle => '輸入驗證碼及新密碼';
+
+  @override
+  String get resetPasswordCodePlaceholder => '驗證碼';
+
+  @override
+  String get resetPasswordNewPasswordPlaceholder => '新密碼';
+
+  @override
+  String get resetPasswordSuccess => '密碼重置成功。';
+
+  @override
+  String get registerPasswordTitle => '建立密碼';
+
+  @override
+  String get registerPasswordLabel => '密碼';
+
+  @override
+  String get registerPasswordHint => '請輸入密碼';
+
+  @override
+  String get registerPasswordRuleLength => '8-128 位';
+
+  @override
+  String get registerPasswordRuleNumber => '包含數字';
+
+  @override
+  String get registerPasswordRuleUpper => '包含大寫字母';
+
+  @override
+  String get registerPasswordNext => '下一步';
+
+  @override
+  String get registerPasswordInvalid => '請輸入有效密碼';
+
+  @override
+  String get registerNameTitle => '填寫姓名';
+
+  @override
+  String get registerNameFirst => '名';
+
+  @override
+  String get registerNameLast => '姓';
+
+  @override
+  String get registerNameNext => '下一步';
+
+  @override
+  String get registerErrorFailed => '註冊失敗，請稍後再試';
+
+  @override
+  String get registerSuccessTitle => '註冊成功';
+
+  @override
+  String get registerSuccessDesc => '帳號建立成功';
+
+  @override
+  String get registerSuccessCta => '開始使用';
+}

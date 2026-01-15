@@ -1,0 +1,178 @@
+{
+  "appTitle": "q-chat",
+
+  "homeTitle": "首頁",
+  "homeRegionHk": "港股",
+  "homeRegionUs": "美股",
+  "homeDataTitle": "數據偏好",
+  "homeInputPlaceholder": "輸入你的問題…",
+  "homeDisclaimer": "以上內容僅供參考，不構成任何投資建議。",
+
+  "homeDailyAttempts": "今日剩餘次數：{value}",
+  "@homeDailyAttempts": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "strategyCardFooter": "每分鐘評估一次",
+
+  "strategyActionQuickTest": "快速測試",
+  "strategyActionLiveTrade": "實盤交易",
+  "strategyActionPaperTrade": "模擬交易",
+  "strategyActionEdit": "編輯",
+
+  "strategySharesOnlyFormat": "{count} 股",
+  "@strategySharesOnlyFormat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "technicalIndicatorTitle": "{stock} 技術指標",
+  "@technicalIndicatorTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+
+  "supportResistanceTitle": "{stock}的支撐/壓力位",
+  "@supportResistanceTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "supportResistanceDefinitionLabel": "定義",
+  "supportResistanceDefinitionSupport": "支撐位是指股價下跌過程中可能遇到的支撐，從而出現價格止跌回穩的價位。",
+  "supportResistanceDefinitionResistance": "壓力位是指股價上漲過程中可能遇到壓力，從而出現價格反轉下跌的價位。",
+
+  "supportResistanceResistanceLevel": "壓力位 {level}",
+  "@supportResistanceResistanceLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "supportResistanceSupportLevel": "支撐位 {level}",
+  "@supportResistanceSupportLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+
+  "authLoginOrSignUp": "登入或註冊",
+  "authLogin": "登入",
+  "authEmailLabel": "我的電郵",
+  "authEmailHint": "請輸入電郵地址",
+  "authPasswordLabel": "我的密碼",
+  "authPasswordHint": "請輸入密碼",
+  "authBackToSignUp": "返回註冊",
+  "authForgotPassword": "忘記密碼？",
+
+  "authInvalidEmail": "請輸入有效電郵",
+  "authPasswordEmpty": "請輸入密碼",
+  "authServerError": "伺服器錯誤",
+  "authTooManyRequests": "操作過於頻繁，請稍後再試",
+  "authSendCodeFailed": "發送驗證碼失敗",
+  "authLoginSuccess": "登入成功",
+  "authLoggedInStatus": "已登入",
+  "authNotLoggedInStatus": "未登入",
+
+  "authOpenLinkStub": "打開連結：{url}（暫未接入）",
+  "@authOpenLinkStub": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+
+  "authAgreementNeedConfirm": "請先閱讀並同意用戶協議與私隱政策",
+  "commonCancel": "取消",
+  "commonAgree": "同意",
+  "commonOk": "確定",
+  "commonSubmit": "提交",
+  "commonSuccess": "成功",
+
+  "errorEmptyCode": "請輸入驗證碼",
+  "errorEmptyPassword": "請輸入密碼",
+
+  "authCardTitle": "登入或註冊帳號",
+  "authCardSubtitle": "解鎖專業交易",
+  "authOr": "或",
+
+  "authWeChat": "微信",
+  "authGoogle": "Google",
+  "authFacebook": "Facebook",
+  "authApple": "Apple",
+
+  "authAgreementPrefix": "我已閱讀並同意",
+  "authAgreementAnd": "和",
+  "authUserAgreement": "《用戶協議》",
+  "authPrivacyPolicy": "《私隱政策》",
+
+  "verifyEmailTitle": "驗證電郵",
+  "verifyEmailSubtitle": "6 位驗證碼已發送至\n{email}。請於 30 分鐘內輸入。",
+  "@verifyEmailSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyEmailCodeLabel": "驗證碼",
+  "verifyEmailNext": "下一步",
+  "verifyEmailNeed6Digits": "請輸入 6 位驗證碼",
+  "verifyEmailDidNotReceive": "未收到驗證碼？",
+  "verifyEmailDidNotReceiveHint": "如長時間未收到驗證碼，請稍後再試或檢查垃圾郵件。",
+  "verifyEmailVerifySuccessStub": "驗證碼驗證成功",
+
+  "verifyEmailCodeSentSeconds": "已發送 {seconds}s",
+  "@verifyEmailCodeSentSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyEmailGetCode": "獲取驗證碼"
+
+  ,"forgotPasswordMailboxTitle": "忘記密碼"
+  ,"forgotPasswordMailboxDesc": "如系統找到有效的電郵地址，我們會向您發送重置密碼電郵。\n請點擊電郵中的連結重置密碼。"
+  ,"forgotPasswordBackToLogin": "返回登入"
+
+  ,"resetPasswordTitle": "輸入驗證碼及新密碼"
+  ,"resetPasswordCodePlaceholder": "驗證碼"
+  ,"resetPasswordNewPasswordPlaceholder": "新密碼"
+  ,"resetPasswordSuccess": "密碼重置成功。"
+
+  ,"registerPasswordTitle": "建立密碼"
+  ,"registerPasswordLabel": "密碼"
+  ,"registerPasswordHint": "請輸入密碼"
+  ,"registerPasswordRuleLength": "8-128 位"
+  ,"registerPasswordRuleNumber": "包含數字"
+  ,"registerPasswordRuleUpper": "包含大寫字母"
+  ,"registerPasswordNext": "下一步"
+  ,"registerPasswordInvalid": "請輸入有效密碼"
+
+  ,"registerNameTitle": "填寫姓名"
+  ,"registerNameFirst": "名"
+  ,"registerNameLast": "姓"
+  ,"registerNameNext": "下一步"
+  ,"registerErrorFailed": "註冊失敗，請稍後再試"
+
+  ,"registerSuccessTitle": "註冊成功"
+  ,"registerSuccessDesc": "帳號建立成功"
+  ,"registerSuccessCta": "開始使用"
+}

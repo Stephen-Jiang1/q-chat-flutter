@@ -1,0 +1,178 @@
+{
+  "appTitle": "q-chat",
+
+  "homeTitle": "首页",
+  "homeRegionHk": "港股",
+  "homeRegionUs": "美股",
+  "homeDataTitle": "数据偏好",
+  "homeInputPlaceholder": "输入你的问题…",
+  "homeDisclaimer": "以上内容仅供参考，不构成任何投资建议。",
+
+  "homeDailyAttempts": "今日剩余次数：{value}",
+  "@homeDailyAttempts": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "strategyCardFooter": "每分钟评估一次",
+
+  "strategyActionQuickTest": "快速测试",
+  "strategyActionLiveTrade": "实盘交易",
+  "strategyActionPaperTrade": "模拟交易",
+  "strategyActionEdit": "编辑",
+
+  "strategySharesOnlyFormat": "{count} 股",
+  "@strategySharesOnlyFormat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "technicalIndicatorTitle": "{stock} 技术指标",
+  "@technicalIndicatorTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+
+  "supportResistanceTitle": "{stock}的支撑/压力位",
+  "@supportResistanceTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "supportResistanceDefinitionLabel": "定义",
+  "supportResistanceDefinitionSupport": "支撑位是指股价下跌过程中可能遇到的支撑，从而出现价格止跌回稳的价位。",
+  "supportResistanceDefinitionResistance": "压力位是指股价上涨过程中可能遇到压力，从而出现价格反转下跌的价位。",
+
+  "supportResistanceResistanceLevel": "压力位 {level}",
+  "@supportResistanceResistanceLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "supportResistanceSupportLevel": "支撑位 {level}",
+  "@supportResistanceSupportLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+
+  "authLoginOrSignUp": "登录或注册",
+  "authLogin": "登录",
+  "authEmailLabel": "我的邮箱",
+  "authEmailHint": "请输入邮箱地址",
+  "authPasswordLabel": "我的密码",
+  "authPasswordHint": "请输入密码",
+  "authBackToSignUp": "返回注册",
+  "authForgotPassword": "忘记密码？",
+
+  "authInvalidEmail": "请输入有效邮箱",
+  "authPasswordEmpty": "请输入密码",
+  "authServerError": "服务器错误",
+  "authTooManyRequests": "操作过于频繁，请稍后再试",
+  "authSendCodeFailed": "发送验证码失败",
+  "authLoginSuccess": "登录成功",
+  "authLoggedInStatus": "已登录",
+  "authNotLoggedInStatus": "未登录",
+
+  "authOpenLinkStub": "打开链接：{url}（暂未接入）",
+  "@authOpenLinkStub": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+
+  "authAgreementNeedConfirm": "请先阅读并同意用户协议与隐私政策",
+  "commonCancel": "取消",
+  "commonAgree": "同意",
+  "commonOk": "确定",
+  "commonSubmit": "提交",
+  "commonSuccess": "成功",
+
+  "errorEmptyCode": "请输入验证码",
+  "errorEmptyPassword": "请输入密码",
+
+  "authCardTitle": "登录或注册账号",
+  "authCardSubtitle": "解锁专业交易",
+  "authOr": "或",
+
+  "authWeChat": "微信",
+  "authGoogle": "Google",
+  "authFacebook": "Facebook",
+  "authApple": "Apple",
+
+  "authAgreementPrefix": "我已阅读并同意",
+  "authAgreementAnd": "和",
+  "authUserAgreement": "《用户协议》",
+  "authPrivacyPolicy": "《隐私政策》",
+
+  "verifyEmailTitle": "验证邮箱",
+  "verifyEmailSubtitle": "6 位验证码已发送至\n{email}。请在 30 分钟内输入。",
+  "@verifyEmailSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyEmailCodeLabel": "验证码",
+  "verifyEmailNext": "下一步",
+  "verifyEmailNeed6Digits": "请输入 6 位验证码",
+  "verifyEmailDidNotReceive": "没有收到验证码？",
+  "verifyEmailDidNotReceiveHint": "如果长时间未收到验证码，请稍后重试或检查垃圾邮件。",
+  "verifyEmailVerifySuccessStub": "验证码验证成功",
+
+  "verifyEmailCodeSentSeconds": "已发送 {seconds}s",
+  "@verifyEmailCodeSentSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyEmailGetCode": "获取验证码",
+
+  "forgotPasswordMailboxTitle": "忘记密码",
+  "forgotPasswordMailboxDesc": "如果系统找到有效的邮箱地址，我们会向您发送重置密码邮件。\n请点击邮件中的链接重置密码。",
+  "forgotPasswordBackToLogin": "返回登录",
+
+  "resetPasswordTitle": "输入验证码与新密码",
+  "resetPasswordCodePlaceholder": "验证码",
+  "resetPasswordNewPasswordPlaceholder": "新密码",
+  "resetPasswordSuccess": "密码重置成功。",
+
+  "registerPasswordTitle": "创建密码",
+  "registerPasswordLabel": "密码",
+  "registerPasswordHint": "请输入密码",
+  "registerPasswordRuleLength": "8-128 位",
+  "registerPasswordRuleNumber": "包含数字",
+  "registerPasswordRuleUpper": "包含大写字母",
+  "registerPasswordNext": "下一步",
+  "registerPasswordInvalid": "请输入有效密码",
+
+  "registerNameTitle": "填写姓名",
+  "registerNameFirst": "名",
+  "registerNameLast": "姓",
+  "registerNameNext": "下一步",
+  "registerErrorFailed": "注册失败，请稍后重试",
+
+  "registerSuccessTitle": "注册成功",
+  "registerSuccessDesc": "账号创建成功",
+  "registerSuccessCta": "开始使用"
+}

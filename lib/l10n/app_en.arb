@@ -1,0 +1,178 @@
+{
+  "appTitle": "q-chat",
+
+  "homeTitle": "Home",
+  "homeRegionHk": "HK",
+  "homeRegionUs": "US",
+  "homeDataTitle": "Data Preference",
+  "homeInputPlaceholder": "Ask anything about a stock…",
+  "homeDisclaimer": "Information provided is for reference only and does not constitute investment advice.",
+
+  "homeDailyAttempts": "Daily attempts: {value}",
+  "@homeDailyAttempts": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "strategyCardFooter": "Evaluated every minute.",
+
+  "strategyActionQuickTest": "Quick Test",
+  "strategyActionLiveTrade": "Live Trade",
+  "strategyActionPaperTrade": "Paper Trade",
+  "strategyActionEdit": "Edit",
+
+  "strategySharesOnlyFormat": "{count} shares",
+  "@strategySharesOnlyFormat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "technicalIndicatorTitle": "{stock}'s Technical Indicators",
+  "@technicalIndicatorTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+
+  "supportResistanceTitle": "{stock}'s Support & Resistance Levels",
+  "@supportResistanceTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "supportResistanceDefinitionLabel": "Definition",
+  "supportResistanceDefinitionSupport": "A support level refers to the possible support that a stock price may encounter during a decline, at which point the price stops falling and stabilizes.",
+  "supportResistanceDefinitionResistance": "A resistance level refers to the price at which a stock price may encounter pressure during its upward trend, leading to a price reversal and decline.",
+
+  "supportResistanceResistanceLevel": "Resistance Level {level}",
+  "@supportResistanceResistanceLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "supportResistanceSupportLevel": "Support Level {level}",
+  "@supportResistanceSupportLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+
+  "authLoginOrSignUp": "Log in or sign up",
+  "authLogin": "Log In",
+  "authEmailLabel": "My Email",
+  "authEmailHint": "Enter your email address",
+  "authPasswordLabel": "My Password",
+  "authPasswordHint": "Enter your password",
+  "authBackToSignUp": "Back to sign up",
+  "authForgotPassword": "Forgot Password?",
+
+  "authInvalidEmail": "Please enter a valid email",
+  "authPasswordEmpty": "Please enter your password",
+  "authServerError": "Server error",
+  "authTooManyRequests": "Too many requests. Please try again later.",
+  "authSendCodeFailed": "Failed to send verification code.",
+  "authLoginSuccess": "Logged in successfully",
+  "authLoggedInStatus": "Logged in",
+  "authNotLoggedInStatus": "Not logged in",
+
+  "authOpenLinkStub": "Open link: {url} (not wired yet)",
+  "@authOpenLinkStub": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+
+  "authAgreementNeedConfirm": "Please read and agree to the User Agreement and Privacy Policy first.",
+  "commonCancel": "Cancel",
+  "commonAgree": "Agree",
+  "commonOk": "OK",
+  "commonSubmit": "Submit",
+  "commonSuccess": "Success",
+
+  "errorEmptyCode": "Please enter the verification code",
+  "errorEmptyPassword": "Please enter the password",
+
+  "authCardTitle": "Log in or sign up account",
+  "authCardSubtitle": "Unlock professional trades",
+  "authOr": "OR",
+
+  "authWeChat": "WeChat",
+  "authGoogle": "Google",
+  "authFacebook": "Facebook",
+  "authApple": "Apple",
+
+  "authAgreementPrefix": "I have read and agree to ",
+  "authAgreementAnd": " and ",
+  "authUserAgreement": "User Agreement",
+  "authPrivacyPolicy": "Privacy Policy",
+
+  "verifyEmailTitle": "Verify Email",
+  "verifyEmailSubtitle": "A 6-digit code has been sent to\n{email}. Please enter it within 30 minutes.",
+  "@verifyEmailSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyEmailCodeLabel": "Verification Code",
+  "verifyEmailNext": "Next",
+  "verifyEmailNeed6Digits": "Please enter the 6-digit code",
+  "verifyEmailDidNotReceive": "Didn't receive the code?",
+  "verifyEmailDidNotReceiveHint": "If you haven't received the code for a long time, please try again later or check your spam folder.",
+  "verifyEmailVerifySuccessStub": "Code verified",
+
+  "verifyEmailCodeSentSeconds": "Sent {seconds}s",
+  "@verifyEmailCodeSentSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyEmailGetCode": "Get Code"
+
+  ,"forgotPasswordMailboxTitle": "Forgot Password"
+  ,"forgotPasswordMailboxDesc": "We will send a reset password email to you if a valid email address is found.\nPlease click on the link in the email to reset the password."
+  ,"forgotPasswordBackToLogin": "Back to Login"
+
+  ,"resetPasswordTitle": "Enter Code & New Password"
+  ,"resetPasswordCodePlaceholder": "Verification Code"
+  ,"resetPasswordNewPasswordPlaceholder": "New Password"
+  ,"resetPasswordSuccess": "Password reset successfully."
+
+  ,"registerPasswordTitle": "Create Password"
+  ,"registerPasswordLabel": "Password"
+  ,"registerPasswordHint": "Enter your password"
+  ,"registerPasswordRuleLength": "8-128 characters"
+  ,"registerPasswordRuleNumber": "Contains a number"
+  ,"registerPasswordRuleUpper": "Contains an uppercase letter"
+  ,"registerPasswordNext": "Next"
+  ,"registerPasswordInvalid": "Please enter a valid password"
+
+  ,"registerNameTitle": "Your Name"
+  ,"registerNameFirst": "First Name"
+  ,"registerNameLast": "Last Name"
+  ,"registerNameNext": "Next"
+  ,"registerErrorFailed": "Registration failed. Please try again."
+
+  ,"registerSuccessTitle": "You're all set"
+  ,"registerSuccessDesc": "Your account has been created successfully."
+  ,"registerSuccessCta": "Start"
+}

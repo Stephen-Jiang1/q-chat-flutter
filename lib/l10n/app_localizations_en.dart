@@ -1,0 +1,306 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'q-chat';
+
+  @override
+  String get homeTitle => 'Home';
+
+  @override
+  String get homeRegionHk => 'HK';
+
+  @override
+  String get homeRegionUs => 'US';
+
+  @override
+  String get homeDataTitle => 'Data Preference';
+
+  @override
+  String get homeInputPlaceholder => 'Ask anything about a stock…';
+
+  @override
+  String get homeDisclaimer =>
+      'Information provided is for reference only and does not constitute investment advice.';
+
+  @override
+  String homeDailyAttempts(String value) {
+    return 'Daily attempts: $value';
+  }
+
+  @override
+  String get strategyCardFooter => 'Evaluated every minute.';
+
+  @override
+  String get strategyActionQuickTest => 'Quick Test';
+
+  @override
+  String get strategyActionLiveTrade => 'Live Trade';
+
+  @override
+  String get strategyActionPaperTrade => 'Paper Trade';
+
+  @override
+  String get strategyActionEdit => 'Edit';
+
+  @override
+  String strategySharesOnlyFormat(int count) {
+    return '$count shares';
+  }
+
+  @override
+  String technicalIndicatorTitle(String stock) {
+    return '$stock\'s Technical Indicators';
+  }
+
+  @override
+  String supportResistanceTitle(String stock) {
+    return '$stock\'s Support & Resistance Levels';
+  }
+
+  @override
+  String get supportResistanceDefinitionLabel => 'Definition';
+
+  @override
+  String get supportResistanceDefinitionSupport =>
+      'A support level refers to the possible support that a stock price may encounter during a decline, at which point the price stops falling and stabilizes.';
+
+  @override
+  String get supportResistanceDefinitionResistance =>
+      'A resistance level refers to the price at which a stock price may encounter pressure during its upward trend, leading to a price reversal and decline.';
+
+  @override
+  String supportResistanceResistanceLevel(int level) {
+    return 'Resistance Level $level';
+  }
+
+  @override
+  String supportResistanceSupportLevel(int level) {
+    return 'Support Level $level';
+  }
+
+  @override
+  String get authLoginOrSignUp => 'Log in or sign up';
+
+  @override
+  String get authLogin => 'Log In';
+
+  @override
+  String get authEmailLabel => 'My Email';
+
+  @override
+  String get authEmailHint => 'Enter your email address';
+
+  @override
+  String get authPasswordLabel => 'My Password';
+
+  @override
+  String get authPasswordHint => 'Enter your password';
+
+  @override
+  String get authBackToSignUp => 'Back to sign up';
+
+  @override
+  String get authForgotPassword => 'Forgot Password?';
+
+  @override
+  String get authInvalidEmail => 'Please enter a valid email';
+
+  @override
+  String get authPasswordEmpty => 'Please enter your password';
+
+  @override
+  String get authServerError => 'Server error';
+
+  @override
+  String get authTooManyRequests =>
+      'Too many requests. Please try again later.';
+
+  @override
+  String get authSendCodeFailed => 'Failed to send verification code.';
+
+  @override
+  String get authLoginSuccess => 'Logged in successfully';
+
+  @override
+  String get authLoggedInStatus => 'Logged in';
+
+  @override
+  String get authNotLoggedInStatus => 'Not logged in';
+
+  @override
+  String authOpenLinkStub(String url) {
+    return 'Open link: $url (not wired yet)';
+  }
+
+  @override
+  String get authAgreementNeedConfirm =>
+      'Please read and agree to the User Agreement and Privacy Policy first.';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonAgree => 'Agree';
+
+  @override
+  String get commonOk => 'OK';
+
+  @override
+  String get commonSubmit => 'Submit';
+
+  @override
+  String get commonSuccess => 'Success';
+
+  @override
+  String get errorEmptyCode => 'Please enter the verification code';
+
+  @override
+  String get errorEmptyPassword => 'Please enter the password';
+
+  @override
+  String get authCardTitle => 'Log in or sign up account';
+
+  @override
+  String get authCardSubtitle => 'Unlock professional trades';
+
+  @override
+  String get authOr => 'OR';
+
+  @override
+  String get authWeChat => 'WeChat';
+
+  @override
+  String get authGoogle => 'Google';
+
+  @override
+  String get authFacebook => 'Facebook';
+
+  @override
+  String get authApple => 'Apple';
+
+  @override
+  String get authAgreementPrefix => 'I have read and agree to ';
+
+  @override
+  String get authAgreementAnd => ' and ';
+
+  @override
+  String get authUserAgreement => 'User Agreement';
+
+  @override
+  String get authPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get verifyEmailTitle => 'Verify Email';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return 'A 6-digit code has been sent to\n$email. Please enter it within 30 minutes.';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => 'Verification Code';
+
+  @override
+  String get verifyEmailNext => 'Next';
+
+  @override
+  String get verifyEmailNeed6Digits => 'Please enter the 6-digit code';
+
+  @override
+  String get verifyEmailDidNotReceive => 'Didn\'t receive the code?';
+
+  @override
+  String get verifyEmailDidNotReceiveHint =>
+      'If you haven\'t received the code for a long time, please try again later or check your spam folder.';
+
+  @override
+  String get verifyEmailVerifySuccessStub => 'Code verified';
+
+  @override
+  String verifyEmailCodeSentSeconds(int seconds) {
+    return 'Sent ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailGetCode => 'Get Code';
+
+  @override
+  String get forgotPasswordMailboxTitle => 'Forgot Password';
+
+  @override
+  String get forgotPasswordMailboxDesc =>
+      'We will send a reset password email to you if a valid email address is found.\nPlease click on the link in the email to reset the password.';
+
+  @override
+  String get forgotPasswordBackToLogin => 'Back to Login';
+
+  @override
+  String get resetPasswordTitle => 'Enter Code & New Password';
+
+  @override
+  String get resetPasswordCodePlaceholder => 'Verification Code';
+
+  @override
+  String get resetPasswordNewPasswordPlaceholder => 'New Password';
+
+  @override
+  String get resetPasswordSuccess => 'Password reset successfully.';
+
+  @override
+  String get registerPasswordTitle => 'Create Password';
+
+  @override
+  String get registerPasswordLabel => 'Password';
+
+  @override
+  String get registerPasswordHint => 'Enter your password';
+
+  @override
+  String get registerPasswordRuleLength => '8-128 characters';
+
+  @override
+  String get registerPasswordRuleNumber => 'Contains a number';
+
+  @override
+  String get registerPasswordRuleUpper => 'Contains an uppercase letter';
+
+  @override
+  String get registerPasswordNext => 'Next';
+
+  @override
+  String get registerPasswordInvalid => 'Please enter a valid password';
+
+  @override
+  String get registerNameTitle => 'Your Name';
+
+  @override
+  String get registerNameFirst => 'First Name';
+
+  @override
+  String get registerNameLast => 'Last Name';
+
+  @override
+  String get registerNameNext => 'Next';
+
+  @override
+  String get registerErrorFailed => 'Registration failed. Please try again.';
+
+  @override
+  String get registerSuccessTitle => 'You\'re all set';
+
+  @override
+  String get registerSuccessDesc =>
+      'Your account has been created successfully.';
+
+  @override
+  String get registerSuccessCta => 'Start';
+}
