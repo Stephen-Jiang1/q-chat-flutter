@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:q_chat_flutter/l10n/app_localizations.dart';
 
@@ -49,8 +50,17 @@ class _LoginLandingPageState extends State<LoginLandingPage> {
   void initState() {
     super.initState();
     _authService = widget.authService ?? AuthService();
+    if (kDebugMode) {
+      _emailController.text = 'quanttest5@yopmail.com';
+      _passwordController.text = 'Abcd1234!';
+      _mode = _AuthMode.passwordRequired;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _emailFocus.requestFocus();
+      if (_mode == _AuthMode.passwordRequired) {
+        _passwordFocus.requestFocus();
+      } else {
+        _emailFocus.requestFocus();
+      }
     });
   }
 

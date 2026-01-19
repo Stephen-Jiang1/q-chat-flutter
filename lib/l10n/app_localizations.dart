@@ -113,25 +113,25 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
+  /// **'Hot Stocks'**
   String get homeTitle;
 
   /// No description provided for @homeRegionHk.
   ///
   /// In en, this message translates to:
-  /// **'HK'**
+  /// **'Hong Kong'**
   String get homeRegionHk;
 
   /// No description provided for @homeRegionUs.
   ///
   /// In en, this message translates to:
-  /// **'US'**
+  /// **'United States'**
   String get homeRegionUs;
 
   /// No description provided for @homeDataTitle.
   ///
   /// In en, this message translates to:
-  /// **'Data Preference'**
+  /// **'What data do you prefer?'**
   String get homeDataTitle;
 
   /// No description provided for @homeInputPlaceholder.
@@ -143,7 +143,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Information provided is for reference only and does not constitute investment advice.'**
+  /// **'AI-generated content is for reference only and does not constitute investment advice.'**
   String get homeDisclaimer;
 
   /// No description provided for @homeDailyAttempts.
@@ -151,6 +151,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily attempts: {value}'**
   String homeDailyAttempts(String value);
+
+  /// No description provided for @homeTagRsi.
+  ///
+  /// In en, this message translates to:
+  /// **'RSI'**
+  String get homeTagRsi;
+
+  /// No description provided for @homeTagMacd.
+  ///
+  /// In en, this message translates to:
+  /// **'MACD'**
+  String get homeTagMacd;
+
+  /// No description provided for @homeTagPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get homeTagPrice;
+
+  /// No description provided for @homeTagVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get homeTagVolume;
+
+  /// No description provided for @homeTagTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get homeTagTimer;
+
+  /// No description provided for @homeTagTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of Day'**
+  String get homeTagTimeOfDay;
+
+  /// No description provided for @homeTagEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get homeTagEarnings;
+
+  /// No description provided for @homeTagBollingerBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Bollinger Bands'**
+  String get homeTagBollingerBands;
+
+  /// No description provided for @homeTagActivePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Pattern'**
+  String get homeTagActivePattern;
 
   /// No description provided for @strategyCardFooter.
   ///
@@ -182,11 +236,29 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get strategyActionEdit;
 
+  /// No description provided for @conditionBadgeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get conditionBadgeBuy;
+
+  /// No description provided for @conditionBadgeSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get conditionBadgeSell;
+
   /// No description provided for @strategySharesOnlyFormat.
   ///
   /// In en, this message translates to:
   /// **'{count} shares'**
   String strategySharesOnlyFormat(int count);
+
+  /// No description provided for @chartRecentPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Price Data for {stock}'**
+  String chartRecentPriceTitle(String stock);
 
   /// No description provided for @technicalIndicatorTitle.
   ///

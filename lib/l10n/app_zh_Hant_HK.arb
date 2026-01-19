@@ -1,12 +1,12 @@
 {
   "appTitle": "q-chat",
 
-  "homeTitle": "首頁",
-  "homeRegionHk": "港股",
-  "homeRegionUs": "美股",
-  "homeDataTitle": "數據偏好",
+  "homeTitle": "熱門股票",
+  "homeRegionHk": "香港",
+  "homeRegionUs": "美國",
+  "homeDataTitle": "你更偏好哪些數據？",
   "homeInputPlaceholder": "輸入你的問題…",
-  "homeDisclaimer": "以上內容僅供參考，不構成任何投資建議。",
+  "homeDisclaimer": "AI 生成內容僅供參考，不構成投資建議。",
 
   "homeDailyAttempts": "今日剩餘次數：{value}",
   "@homeDailyAttempts": {
@@ -17,6 +17,16 @@
     }
   },
 
+  "homeTagRsi": "RSI",
+  "homeTagMacd": "MACD",
+  "homeTagPrice": "價格",
+  "homeTagVolume": "成交量",
+  "homeTagTimer": "計時器",
+  "homeTagTimeOfDay": "日內時段",
+  "homeTagEarnings": "財報",
+  "homeTagBollingerBands": "布林帶",
+  "homeTagActivePattern": "活躍模式",
+
   "strategyCardFooter": "每分鐘評估一次",
 
   "strategyActionQuickTest": "快速測試",
@@ -24,11 +34,23 @@
   "strategyActionPaperTrade": "模擬交易",
   "strategyActionEdit": "編輯",
 
+  "conditionBadgeBuy": "買入",
+  "conditionBadgeSell": "賣出",
+
   "strategySharesOnlyFormat": "{count} 股",
   "@strategySharesOnlyFormat": {
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+
+  "chartRecentPriceTitle": "{stock} 的近期價格數據",
+  "@chartRecentPriceTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
       }
     }
   },

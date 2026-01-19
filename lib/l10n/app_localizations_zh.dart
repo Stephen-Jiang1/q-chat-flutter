@@ -12,27 +12,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => 'q-chat';
 
   @override
-  String get homeTitle => '首页';
+  String get homeTitle => '热门股票';
 
   @override
-  String get homeRegionHk => '港股';
+  String get homeRegionHk => '香港';
 
   @override
-  String get homeRegionUs => '美股';
+  String get homeRegionUs => '美国';
 
   @override
-  String get homeDataTitle => '数据偏好';
+  String get homeDataTitle => '你更偏好哪些数据？';
 
   @override
   String get homeInputPlaceholder => '输入你的问题…';
 
   @override
-  String get homeDisclaimer => '以上内容仅供参考，不构成任何投资建议。';
+  String get homeDisclaimer => 'AI 生成内容仅供参考，不构成投资建议。';
 
   @override
   String homeDailyAttempts(String value) {
     return '今日剩余次数：$value';
   }
+
+  @override
+  String get homeTagRsi => 'RSI';
+
+  @override
+  String get homeTagMacd => 'MACD';
+
+  @override
+  String get homeTagPrice => '价格';
+
+  @override
+  String get homeTagVolume => '成交量';
+
+  @override
+  String get homeTagTimer => '计时器';
+
+  @override
+  String get homeTagTimeOfDay => '日内时段';
+
+  @override
+  String get homeTagEarnings => '财报';
+
+  @override
+  String get homeTagBollingerBands => '布林带';
+
+  @override
+  String get homeTagActivePattern => '活跃模式';
 
   @override
   String get strategyCardFooter => '每分钟评估一次';
@@ -50,8 +77,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get strategyActionEdit => '编辑';
 
   @override
+  String get conditionBadgeBuy => '买入';
+
+  @override
+  String get conditionBadgeSell => '卖出';
+
+  @override
   String strategySharesOnlyFormat(int count) {
     return '$count 股';
+  }
+
+  @override
+  String chartRecentPriceTitle(String stock) {
+    return '$stock 的近期价格数据';
   }
 
   @override
@@ -308,27 +346,54 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get appTitle => 'q-chat';
 
   @override
-  String get homeTitle => '首页';
+  String get homeTitle => '热门股票';
 
   @override
-  String get homeRegionHk => '港股';
+  String get homeRegionHk => '香港';
 
   @override
-  String get homeRegionUs => '美股';
+  String get homeRegionUs => '美国';
 
   @override
-  String get homeDataTitle => '数据偏好';
+  String get homeDataTitle => '你更偏好哪些数据？';
 
   @override
   String get homeInputPlaceholder => '输入你的问题…';
 
   @override
-  String get homeDisclaimer => '以上内容仅供参考，不构成任何投资建议。';
+  String get homeDisclaimer => 'AI 生成内容仅供参考，不构成投资建议。';
 
   @override
   String homeDailyAttempts(String value) {
     return '今日剩余次数：$value';
   }
+
+  @override
+  String get homeTagRsi => 'RSI';
+
+  @override
+  String get homeTagMacd => 'MACD';
+
+  @override
+  String get homeTagPrice => '价格';
+
+  @override
+  String get homeTagVolume => '成交量';
+
+  @override
+  String get homeTagTimer => '计时器';
+
+  @override
+  String get homeTagTimeOfDay => '日内时段';
+
+  @override
+  String get homeTagEarnings => '财报';
+
+  @override
+  String get homeTagBollingerBands => '布林带';
+
+  @override
+  String get homeTagActivePattern => '活跃模式';
 
   @override
   String get strategyCardFooter => '每分钟评估一次';
@@ -346,8 +411,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get strategyActionEdit => '编辑';
 
   @override
+  String get conditionBadgeBuy => '买入';
+
+  @override
+  String get conditionBadgeSell => '卖出';
+
+  @override
   String strategySharesOnlyFormat(int count) {
     return '$count 股';
+  }
+
+  @override
+  String chartRecentPriceTitle(String stock) {
+    return '$stock 的近期价格数据';
   }
 
   @override
@@ -604,27 +680,54 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get appTitle => 'q-chat';
 
   @override
-  String get homeTitle => '首頁';
+  String get homeTitle => '熱門股票';
 
   @override
-  String get homeRegionHk => '港股';
+  String get homeRegionHk => '香港';
 
   @override
-  String get homeRegionUs => '美股';
+  String get homeRegionUs => '美國';
 
   @override
-  String get homeDataTitle => '數據偏好';
+  String get homeDataTitle => '你更偏好哪些數據？';
 
   @override
   String get homeInputPlaceholder => '輸入你的問題…';
 
   @override
-  String get homeDisclaimer => '以上內容僅供參考，不構成任何投資建議。';
+  String get homeDisclaimer => 'AI 生成內容僅供參考，不構成投資建議。';
 
   @override
   String homeDailyAttempts(String value) {
     return '今日剩餘次數：$value';
   }
+
+  @override
+  String get homeTagRsi => 'RSI';
+
+  @override
+  String get homeTagMacd => 'MACD';
+
+  @override
+  String get homeTagPrice => '價格';
+
+  @override
+  String get homeTagVolume => '成交量';
+
+  @override
+  String get homeTagTimer => '計時器';
+
+  @override
+  String get homeTagTimeOfDay => '日內時段';
+
+  @override
+  String get homeTagEarnings => '財報';
+
+  @override
+  String get homeTagBollingerBands => '布林帶';
+
+  @override
+  String get homeTagActivePattern => '活躍模式';
 
   @override
   String get strategyCardFooter => '每分鐘評估一次';
@@ -642,8 +745,19 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get strategyActionEdit => '編輯';
 
   @override
+  String get conditionBadgeBuy => '買入';
+
+  @override
+  String get conditionBadgeSell => '賣出';
+
+  @override
   String strategySharesOnlyFormat(int count) {
     return '$count 股';
+  }
+
+  @override
+  String chartRecentPriceTitle(String stock) {
+    return '$stock 的近期價格數據';
   }
 
   @override

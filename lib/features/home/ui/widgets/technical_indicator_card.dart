@@ -114,11 +114,11 @@ class _TechnicalIndicatorCardState extends State<TechnicalIndicatorCard> {
               expanded: _expanded,
               child: Padding(
                 padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-                child: SizedBox(
-                  height: 160,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: IntrinsicHeight(
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         for (final group in widget.groups) ...[
                           _IndicatorColumn(group: group),
@@ -145,15 +145,17 @@ class _IndicatorColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 170,
+      width: 140, // 对齐iOS: 140pt
       decoration: BoxDecoration(
         color: const Color.fromRGBO(51, 51, 51, 1), // iOS: white 0.2
         borderRadius: BorderRadius.circular(12),
       ),
       padding: const EdgeInsets.all(12),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min, // 让 Column 根据内容自动调整高度
+        crossAxisAlignment: CrossAxisAlignment.center, // 对齐iOS: 内容居中
         children: [
+          // 组标题
           Text(
             group.title,
             style: const TextStyle(
@@ -161,36 +163,58 @@ class _IndicatorColumn extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
+            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 12),
-          for (final item in group.items) ...[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(
-                    item.label,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Colors.white70,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  item.valueText,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
+          const SizedBox(height: 8),
+          // 分隔线（对齐 iOS）
+          Container(
+            height: 1,
+            color: Colors.white24,
+          ),
+          const SizedBox(height: 8),
+          // 指标项列表
+          for (int i = 0; i < group.items.length; i++) ...[
+            _IndicatorItemView(item: group.items[i]),
+            if (i < group.items.length - 1) const SizedBox(height: 8),
           ],
         ],
       ),
+    );
+  }
+}
+
+/// 单个指标项视图（对齐 iOS createIndicatorItemView）
+class _IndicatorItemView extends StatelessWidget {
+  const _IndicatorItemView({required this.item});
+
+  final TechnicalIndicatorItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 指标名称
+        Text(
+          item.label,
+          style: const TextStyle(
+            fontSize: 12,
+            color: Colors.white70,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 2),
+        // 指标值
+        Text(
+          item.valueText,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 }

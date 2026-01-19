@@ -1,5 +1,4 @@
-import 'dart:convert';
-import 'dart:typed_data';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:q_chat_flutter/l10n/app_localizations.dart';
@@ -7,11 +6,18 @@ import 'package:q_chat_flutter/l10n/app_localizations.dart';
 import '../chat/chat_service.dart';
 import '../chat/sse_event.dart';
 import '../chat/sse_stream.dart';
+import '../models/hot_stocks_models.dart';
+import '../services/home_service.dart';
 import '../services/stocks_service.dart';
 
 import 'home_tokens.dart';
+import 'mixins/sse_event_handler_mixin.dart';
 import 'widgets/chat_bubble.dart';
 import 'widgets/chart_card.dart';
+import 'widgets/data_tags.dart';
+import 'widgets/hot_stocks_row.dart';
+import 'widgets/input_bar.dart';
+import 'widgets/region_toggle.dart';
 import 'widgets/strategy_card.dart';
 import 'widgets/technical_indicator_card.dart';
 import 'widgets/support_resistance_card.dart';
@@ -25,37 +31,159 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
   HomeRegion _region = HomeRegion.hk;
 
   final _inputController = TextEditingController();
+  final _scrollController = ScrollController();
 
   final ChatService _chatService = ChatService();
   String? _chatId;
   SSEStreamHandle? _stream;
-  final Set<String> _processedEventIds = <String>{};
+  bool _isStreaming = false; // 是否正在流式输出
 
   final List<_FeedItem> _feed = <_FeedItem>[];
   int? _streamingAssistantIndex;
 
-  final StocksService _stocksService = StocksService();
+  // Plan相关状态
+  final Map<String, PlanMessageData> _pendingPlanMessages = <String, PlanMessageData>{};
+  int? _currentPlanIndex; // 当前plan bubble在_feed中的索引
 
-  String? _pendingChartSymbol;
-  final Set<String> _pendingIndicatorKeys = <String>{};
-  final Map<String, List<TechnicalIndicatorItem>> _pendingIndicatorGroups = <String, List<TechnicalIndicatorItem>>{};
-  String? _pendingIndicatorStock;
-  String? _pendingIndicatorDatetime;
-  String? _pendingIndicatorTickInterval;
-  String? _pendingIndicatorTitle;
-  final Map<String, SupportResistanceData> _pendingSupportResistance = <String, SupportResistanceData>{};
-  _StrategyInfo? _pendingStrategyInfo;
-  String? _pendingPlanText;
+  final StocksService _stocksService = StocksService();
+  final HomeService _homeService = HomeService();
+  List<HotStockItem> _allHotStocks = [];
+  bool _isLoadingHotStocks = true;
+
+  // 是否进入聊天模式（隐藏热门股票和偏好数据）
+  bool _isChatMode = false;
+
+  // 选中的热门股票和数据标签
+  String? _selectedHotStockCode;
+  String _selectedTagKey = 'rsi';
+
+  int? _loadingBubbleIndex; // loading bubble 在 _feed 中的索引
+
+  @override
+  void initState() {
+    super.initState();
+    _loadHotStocks();
+  }
 
   @override
   void dispose() {
     _stream?.cancel();
     _inputController.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  /// 停止当前流
+  void _stopStreaming() {
+    _stream?.cancel();
+    _stream = null;
+    setState(() {
+      _isStreaming = false;
+      _removeLoadingBubble();
+      _finalizeStreamingAssistant();
+    });
+    _scrollToBottom();
+  }
+
+  /// 移除 loading bubble
+  void _removeLoadingBubble() {
+    if (_loadingBubbleIndex != null) {
+      final idx = _loadingBubbleIndex!;
+      if (idx < _feed.length && _feed[idx].kind == _FeedItemKind.loading) {
+        _feed.removeAt(idx);
+        // 更新后续索引
+        if (_streamingAssistantIndex != null && _streamingAssistantIndex! > idx) {
+          _streamingAssistantIndex = _streamingAssistantIndex! - 1;
+        }
+        if (_currentPlanIndex != null && _currentPlanIndex! > idx) {
+          _currentPlanIndex = _currentPlanIndex! - 1;
+        }
+      }
+      _loadingBubbleIndex = null;
+    }
+  }
+
+  /// 滚动到底部
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  Future<void> _loadHotStocks() async {
+    try {
+      final stocks = await _homeService.fetchHotStocksConfig();
+      if (mounted) {
+        setState(() {
+          _allHotStocks = stocks;
+          _isLoadingHotStocks = false;
+          // 默认选中当前区域的第一只热门股票
+          _updateDefaultSelection();
+        });
+      }
+    } catch (e) {
+      print('Failed to load hot stocks: $e');
+      if (mounted) {
+        setState(() {
+          _isLoadingHotStocks = false;
+        });
+      }
+    }
+  }
+
+  void _updateDefaultSelection() {
+    final regionCode = _region == HomeRegion.hk ? 'HK' : 'US';
+    final filteredStocks = _allHotStocks.where((s) => (s.region ?? '').toUpperCase() == regionCode).toList();
+    if (filteredStocks.isNotEmpty && _selectedHotStockCode == null) {
+      _selectedHotStockCode = filteredStocks.first.code;
+      _updateAutoPrompt();
+    }
+  }
+
+  void _updateAutoPrompt() {
+    if (_selectedHotStockCode == null) return;
+
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return;
+
+    // 获取标签显示名称
+    final tagName = _getTagDisplayName(l10n, _selectedTagKey);
+    
+    // 获取股票代码（添加后缀）
+    final stockCode = _region == HomeRegion.hk 
+        ? '$_selectedHotStockCode.hk' 
+        : _selectedHotStockCode!;
+    
+    // 生成提示文本（与iOS对齐）
+    final lotText = _region == HomeRegion.hk ? '交易一手' : '交易一股';
+    final prompt = '我想要一个关于$stockCode的$tagName策略 $lotText';
+    
+    _inputController.text = prompt;
+  }
+
+  String _getTagDisplayName(AppLocalizations l10n, String key) {
+    switch (key) {
+      case 'rsi': return l10n.homeTagRsi;
+      case 'macd': return l10n.homeTagMacd;
+      case 'price': return l10n.homeTagPrice;
+      case 'volume': return l10n.homeTagVolume;
+      case 'timer': return l10n.homeTagTimer;
+      case 'timeOfDay': return l10n.homeTagTimeOfDay;
+      case 'earnings': return l10n.homeTagEarnings;
+      case 'bollingerBands': return l10n.homeTagBollingerBands;
+      case 'activePattern': return l10n.homeTagActivePattern;
+      default: return key;
+    }
   }
 
   Future<void> _sendPrompt(String prompt) async {
@@ -65,24 +193,29 @@ class _HomePageState extends State<HomePage> {
     FocusScope.of(context).unfocus();
     _inputController.clear();
 
+    // 进入聊天模式：隐藏热门股票和偏好数据区域
+    setState(() {
+      _isChatMode = true;
+    });
+
     _stream?.cancel();
     _stream = null;
-    _processedEventIds.clear();
-    _pendingChartSymbol = null;
-    _pendingIndicatorKeys.clear();
-    _pendingIndicatorGroups.clear();
-    _pendingIndicatorStock = null;
-    _pendingIndicatorDatetime = null;
-    _pendingIndicatorTickInterval = null;
-    _pendingIndicatorTitle = null;
-    _pendingSupportResistance.clear();
-    _pendingStrategyInfo = null;
-    _pendingPlanText = null;
+    // 使用 mixin 提供的方法清空待处理状态
+    clearPendingState();
+    // 重置plan状态，确保新一轮对话的plan显示在最下方
+    _pendingPlanMessages.clear();
+    _currentPlanIndex = null;
 
     setState(() {
       _feed.add(_FeedItem.user(trimmed));
-      _streamingAssistantIndex = _appendOrResetStreamingAssistant();
+      // 添加 loading bubble
+      _loadingBubbleIndex = _feed.length;
+      _feed.add(_FeedItem.loading());
+      // 对齐iOS：不提前创建streaming assistant，等message事件到达时再创建
+      _streamingAssistantIndex = null;
+      _isStreaming = true; // 开始流式输出
     });
+    _scrollToBottom();
 
     try {
       final chatId = _chatId ?? await _chatService.createSession();
@@ -99,173 +232,192 @@ class _HomePageState extends State<HomePage> {
       );
     } catch (e) {
       if (!mounted) return;
+      // 不在聊天框显示错误，仅记录日志
+      debugPrint('Stream error: $e');
       setState(() {
-        _appendAssistantText('Error: $e');
+        _isStreaming = false;
         _finalizeStreamingAssistant();
       });
     }
   }
 
   void _handleSseEvent(SSEEvent event) {
-    final id = event.id;
-    if (id != null && id.isNotEmpty) {
-      if (_processedEventIds.contains(id)) return;
-      _processedEventIds.add(id);
-    }
+    // 使用 mixin 提供的去重检查
+    if (isEventProcessed(event)) return;
 
     switch (event.type) {
       case 'message_start':
-        setState(() {
-          _streamingAssistantIndex = _appendOrResetStreamingAssistant();
-        });
+        // 对齐iOS：message_start不创建气泡，等message事件到达时再创建
         return;
 
       case 'message':
-        final delta = ChatService.parseChunk(event.data);
+        final delta = parseMessageDelta(event);
         if (delta == null || delta.isEmpty) return;
         setState(() {
-          _appendStreamingAssistantDelta(delta);
+          // 移除 loading bubble
+          _removeLoadingBubble();
+          // 对齐iOS：首次收到message时才创建assistant气泡
+          if (_streamingAssistantIndex == null) {
+            _streamingAssistantIndex = _feed.length;
+            _feed.add(_FeedItem.assistant(delta, isStreaming: true));
+          } else {
+            _appendStreamingAssistantDelta(delta);
+          }
         });
+        _scrollToBottom();
         return;
 
       case 'plan':
-        // Keep a simple snapshot for now; iOS shows a dedicated plan bubble.
-        _pendingPlanText = ChatService.parseChunk(event.data) ?? _pendingPlanText;
+        // 对齐iOS：解析plan数据，plan应该在message之前显示
+        final planData = parsePlanData(event);
+        if (planData == null) return;
+        
+        bool hasNewPlan = false;
+        for (final entry in planData.entries) {
+          final taskId = entry.key;
+          // 如果是新的taskId，添加到pending中
+          if (!_pendingPlanMessages.containsKey(taskId)) {
+            _pendingPlanMessages[taskId] = entry.value;
+            hasNewPlan = true;
+          }
+        }
+        
+        if (hasNewPlan) {
+          setState(() {
+            // 如果还没有plan bubble，创建一个
+            if (_currentPlanIndex == null) {
+              // Plan应该在用户消息之后，message之前
+              // 如果message已经创建，在其之前插入；否则添加到末尾
+              if (_streamingAssistantIndex != null) {
+                _feed.insert(_streamingAssistantIndex!, _FeedItem.plan(Map.from(_pendingPlanMessages)));
+                _currentPlanIndex = _streamingAssistantIndex;
+                // 更新streaming assistant的索引
+                _streamingAssistantIndex = _streamingAssistantIndex! + 1;
+              } else {
+                _currentPlanIndex = _feed.length;
+                _feed.add(_FeedItem.plan(Map.from(_pendingPlanMessages)));
+              }
+            } else {
+              // 更新现有的plan bubble
+              _feed[_currentPlanIndex!] = _FeedItem.plan(Map.from(_pendingPlanMessages));
+            }
+          });
+          _scrollToBottom();
+        }
         return;
 
       case 'task_complete':
-        final t = ChatService.parseChunk(event.data);
-        if (t == null || t.isEmpty) return;
-        setState(() {
-          _appendAssistantText(t);
-        });
+        // 对齐iOS：标记任务为完成，更新图标为绿色勾
+        final taskId = parseTaskCompleteId(event);
+        if (taskId != null && _pendingPlanMessages.containsKey(taskId)) {
+          _pendingPlanMessages[taskId] = _pendingPlanMessages[taskId]!.copyWith(isCompleted: true);
+          if (_currentPlanIndex != null) {
+            setState(() {
+              _feed[_currentPlanIndex!] = _FeedItem.plan(Map.from(_pendingPlanMessages));
+            });
+          }
+        }
         return;
 
       case 'price_chart':
-        _pendingChartSymbol = _extractSymbolFromJson(event.data) ?? _pendingChartSymbol;
+        handlePriceChartEvent(event);
         return;
 
       case 'technical_indicator':
-        final indicator = _parseTechnicalIndicator(event.data);
-        if (indicator == null) return;
-        if (_pendingIndicatorKeys.contains(indicator.key)) return;
-        _pendingIndicatorKeys.add(indicator.key);
-
-        final groupTitle = indicator.groupLabel;
-        final items = _pendingIndicatorGroups.putIfAbsent(groupTitle, () => <TechnicalIndicatorItem>[]);
-        items.add(
-          TechnicalIndicatorItem(
-            label: indicator.shortLabel,
-            valueText: _formatIndicatorValue(indicator.value),
-          ),
-        );
-
-        _pendingIndicatorStock = indicator.stock;
-        _pendingIndicatorDatetime = indicator.datetime;
-        _pendingIndicatorTickInterval = indicator.tickInterval;
-        if (indicator.title.trim().isNotEmpty) {
-          _pendingIndicatorTitle = indicator.title;
-        }
+        handleTechnicalIndicatorEvent(event);
         return;
 
       case 'support_and_resistance_level':
-        final sr = _parseSupportResistance(event.data);
-        if (sr == null) return;
-
-        final existing = _pendingSupportResistance[sr.stock];
-        if (existing == null || existing.datetime != sr.datetime) {
-          _pendingSupportResistance[sr.stock] = sr;
-        } else {
-          _pendingSupportResistance[sr.stock] = _mergeSupportResistance(existing, sr);
-        }
+        handleSupportResistanceEvent(event);
         return;
 
       case 'strategy_info':
       case 'strategy_info_block':
-        final map = _decodeJsonMap(event.data);
-        if (map == null) return;
-        _pendingStrategyInfo = _StrategyInfo.fromJson(map);
+        handleStrategyInfoEvent(event);
         return;
 
       case 'error':
-        final msg = ChatService.parseChunk(event.data) ?? 'Unknown error';
+        final msg = parseMessageDelta(event) ?? 'Unknown error';
+        // 不在聊天框显示错误，仅记录日志
+        debugPrint('Stream error event: $msg');
         setState(() {
-          _appendAssistantText('Error: $msg');
+          _isStreaming = false;
           _finalizeStreamingAssistant();
         });
         return;
 
+      case 'message_end':
+        // 对齐iOS：message_end时显示结构化内容（图表、指标等）
+        _displayPendingStructuredContent();
+        return;
+
       case 'complete':
-        int? chartIndex;
-        final indicatorGroupsSnapshot = _pendingIndicatorGroups.entries
-            .map(
-              (e) => TechnicalIndicatorGroup(
-                title: e.key,
-                items: e.value,
-              ),
-            )
-            .toList(growable: false)
-          ..sort((a, b) => a.title.compareTo(b.title));
-
-        final indicatorStockSnapshot = _pendingIndicatorStock ?? '';
-        final indicatorTitleSnapshot = _pendingIndicatorTitle;
-        final dt = _pendingIndicatorDatetime;
-        final tick = _pendingIndicatorTickInterval;
-        final indicatorTimeTextSnapshot = (dt != null && dt.isNotEmpty && tick != null && tick.isNotEmpty)
-            ? '$dt ($tick)'
-            : (dt ?? '');
-        setState(() {
-          _finalizeStreamingAssistant();
-
-          if ((_pendingPlanText ?? '').trim().isNotEmpty) {
-            _appendAssistantText(_pendingPlanText!.trim());
-          }
-
-          if (_pendingChartSymbol != null) {
-            chartIndex = _feed.length;
-            _feed.add(_FeedItem.chart(_pendingChartSymbol!, data: const _ChartData.loading()));
-          }
-
-          if (indicatorGroupsSnapshot.isNotEmpty) {
-            _feed.add(
-              _FeedItem.indicators(
-                stock: indicatorStockSnapshot,
-                title: indicatorTitleSnapshot,
-                timeText: indicatorTimeTextSnapshot,
-                groups: indicatorGroupsSnapshot,
-              ),
-            );
-          }
-
-          if (_pendingSupportResistance.isNotEmpty) {
-            for (final data in _pendingSupportResistance.values) {
-              _feed.add(_FeedItem.supportResistance(data));
-            }
-          }
-
-          if (_pendingStrategyInfo != null) {
-            _feed.add(_FeedItem.strategy(_pendingStrategyInfo!));
-          }
-
-          _pendingChartSymbol = null;
-          _pendingIndicatorKeys.clear();
-          _pendingIndicatorGroups.clear();
-          _pendingIndicatorStock = null;
-          _pendingIndicatorDatetime = null;
-          _pendingIndicatorTickInterval = null;
-          _pendingIndicatorTitle = null;
-          _pendingSupportResistance.clear();
-          _pendingStrategyInfo = null;
-          _pendingPlanText = null;
-        });
-
-        if (chartIndex != null) {
-          _loadChartAt(chartIndex!, interval: ChartInterval.d1);
-        }
+        // 对齐iOS：complete时也显示结构化内容
+        _displayPendingStructuredContent();
         return;
 
       default:
         return;
+    }
+  }
+
+  /// 显示待处理的结构化内容（图表、技术指标、策略卡片等）
+  void _displayPendingStructuredContent() {
+    int? chartIndex;
+    // 使用 mixin 提供的方法获取指标数据
+    final indicatorGroupsSnapshot = getPendingIndicatorGroups();
+    final indicatorStockSnapshot = pendingIndicatorStock ?? '';
+    final indicatorTitleSnapshot = pendingIndicatorTitle;
+    final indicatorTimeTextSnapshot = getPendingIndicatorTimeText();
+
+    // 获取策略信息（如果有）
+    _StrategyInfo? strategyInfo;
+    if (pendingStrategyJson != null) {
+      strategyInfo = _StrategyInfo.fromJson(pendingStrategyJson!);
+    }
+
+    setState(() {
+      _isStreaming = false; // 流式输出完成
+      _finalizeStreamingAssistant();
+
+      // plan消息已经通过实时plan事件处理，不再在complete时处理
+
+      if (pendingChartSymbol != null) {
+        chartIndex = _feed.length;
+        _feed.add(_FeedItem.chart(pendingChartSymbol!, data: const _ChartData.loading()));
+      }
+
+      if (indicatorGroupsSnapshot.isNotEmpty) {
+        _feed.add(
+          _FeedItem.indicators(
+            stock: indicatorStockSnapshot,
+            title: indicatorTitleSnapshot,
+            timeText: indicatorTimeTextSnapshot,
+            groups: indicatorGroupsSnapshot,
+          ),
+        );
+      }
+
+      if (pendingSupportResistance.isNotEmpty) {
+        for (final data in pendingSupportResistance.values) {
+          _feed.add(_FeedItem.supportResistance(data));
+        }
+      }
+
+      if (strategyInfo != null) {
+        _feed.add(_FeedItem.strategy(strategyInfo));
+      }
+
+      // 清空待处理状态
+      clearPendingChart();
+      clearPendingIndicators();
+      clearPendingSupportResistance();
+      clearPendingStrategy();
+    });
+    _scrollToBottom();
+
+    if (chartIndex != null) {
+      _loadChartAt(chartIndex!, interval: ChartInterval.d1);
     }
   }
 
@@ -304,10 +456,6 @@ class _HomePageState extends State<HomePage> {
     _streamingAssistantIndex = null;
   }
 
-  void _appendAssistantText(String text) {
-    _feed.add(_FeedItem.assistant(text));
-  }
-
   void _loadChartAt(int index, {required ChartInterval interval}) {
     final item = (index >= 0 && index < _feed.length) ? _feed[index] : null;
     final symbol = item?.symbol;
@@ -315,15 +463,15 @@ class _HomePageState extends State<HomePage> {
 
     // mark loading
     setState(() {
-      _feed[index] = item.copyWithChart(const _ChartData.loading());
+      _feed[index] = item.copyWithChart(_ChartData.loading(interval: interval));
     });
 
     () async {
       try {
-        final normalizedSymbol = _normalizeSymbolForApi(symbol);
+        final normalizedSymbol = normalizeSymbolForApi(symbol);
         final detail = await _stocksService.fetchStockDetail(symbol: normalizedSymbol);
 
-        final exchange = _normalizeExchange(detail.exchange, fallbackSymbol: symbol);
+        final exchange = normalizeExchange(detail.exchange, fallbackSymbol: symbol);
 
         final now = DateTime.now().toUtc();
         final range = _timeRange(now, interval);
@@ -360,15 +508,16 @@ class _HomePageState extends State<HomePage> {
         final delta = current - startPrice;
         final pct = startPrice == 0 ? 0.0 : (delta / startPrice) * 100.0;
 
-        final sign = delta > 0 ? '+' : (delta < 0 ? '-' : '');
-        final absDelta = delta.abs();
-        final absPct = pct.abs();
-        final changeText = '$sign${absPct.toStringAsFixed(2)}% ($sign${absDelta.toStringAsFixed(2)})';
+        // 对齐iOS：涨跌幅格式为"▲ +0.64%"或"▼ -0.64%"
+        final arrow = delta > 0 ? '▲' : (delta < 0 ? '▼' : '');
+        final sign = delta > 0 ? '+' : '';
+        final changeText = '$arrow $sign${pct.toStringAsFixed(2)}%';
         final changeColor = delta > 0
             ? const Color(0xFF25A750)
             : (delta < 0 ? const Color(0xFFF53636) : const Color(0xFF8E8E93));
 
-        final values = main.map((e) => e.close).toList(growable: false);
+        final points = main.map((e) => ChartPoint(timestamp: e.timestamp, value: e.close)).toList(growable: false);
+        final timezoneName = detail.exchangeTimezoneName ?? detail.timezone;
 
         if (!mounted) return;
         setState(() {
@@ -379,7 +528,9 @@ class _HomePageState extends State<HomePage> {
               priceText: current.toStringAsFixed(2),
               changeText: changeText,
               changeColor: changeColor,
-              values: values,
+              points: points,
+              timezoneName: timezoneName,
+              interval: interval,
               onIntervalChange: (newInterval) {
                 _loadChartAt(index, interval: newInterval);
               },
@@ -396,7 +547,9 @@ class _HomePageState extends State<HomePage> {
               priceText: '-',
               changeText: 'Error',
               changeColor: const Color(0xFF8E8E93),
-              values: null,
+              points: null,
+              timezoneName: null,
+              interval: interval,
               onIntervalChange: (newInterval) {
                 _loadChartAt(index, interval: newInterval);
               },
@@ -405,6 +558,66 @@ class _HomePageState extends State<HomePage> {
         });
       }
     }();
+  }
+
+  /// 顶部导航栏
+  Widget _buildNavBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // 左：历史记录
+          IconButton(
+            onPressed: _onTapHistory,
+            icon: Image.asset(
+              'assets/icons/ic_history.png',
+              width: 36,
+              height: 36,
+              color: HomeTokens.textPrimary,
+            ),
+          ),
+          // 右：新建聊天
+          IconButton(
+            onPressed: _onTapNewChat,
+            icon: Image.asset(
+              'assets/icons/ic_newchat.png',
+              width: 36,
+              height: 36,
+              color: HomeTokens.textPrimary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 点击历史记录
+  void _onTapHistory() {
+    // TODO: 跳转到聊天历史列表
+    debugPrint('Tap history');
+  }
+
+  /// 点击新建聊天
+  void _onTapNewChat() {
+    // 停止当前流
+    _stopStreaming();
+    // 清空聊天记录
+    setState(() {
+      _feed.clear();
+      _chatId = null;
+      _isChatMode = false;
+      _inputController.clear();
+      // 使用 mixin 方法清空待处理状态
+      clearPendingState();
+      _pendingPlanMessages.clear();
+      _currentPlanIndex = null;
+      _streamingAssistantIndex = null;
+      _loadingBubbleIndex = null;
+      // 重新加载热门股票
+      _updateDefaultSelection();
+      _updateAutoPrompt();
+    });
   }
 
   @override
@@ -423,76 +636,108 @@ class _HomePageState extends State<HomePage> {
           SafeArea(
             child: Column(
               children: [
+                // 顶部导航栏
+                _buildNavBar(),
                 Expanded(
                   child: SingleChildScrollView(
+                    controller: _scrollController,
                     padding: const EdgeInsets.only(bottom: 24),
                     child: Column(
                       children: [
-                        const SizedBox(height: HomeTokens.sectionTop),
-                        Text(
-                          l10n.homeTitle,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            color: HomeTokens.textPrimary,
+                        // 聊天模式下隐藏标题、区域切换、热门股票
+                        if (!_isChatMode) ...[
+                          const SizedBox(height: HomeTokens.sectionTop),
+                          Text(
+                            l10n.homeTitle,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              color: HomeTokens.textPrimary,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: HomeTokens.sectionSpacing),
-                        _RegionToggle(
-                          region: _region,
-                          onChanged: (r) {
-                            setState(() {
-                              _region = r;
-                            });
-                          },
-                        ),
-                        const SizedBox(height: HomeTokens.sectionSpacing),
-                        _HotStocksRow(region: _region),
-                        const SizedBox(height: HomeTokens.sectionSpacing),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: HomeTokens.pageHorizontal),
-                          child: Column(
-                            children: [
-                              if (_feed.isEmpty)
-                                const ChatBubble.assistant(
-                                  text: 'Ask me about a stock, e.g. “Analyse 9988”.',
-                                ),
-
-                              for (final item in _feed) ...[
-                                item.build(context, l10n: l10n),
-                                const SizedBox(height: HomeTokens.messageSpacing),
+                          const SizedBox(height: HomeTokens.sectionSpacing),
+                          RegionToggle(
+                            region: _region,
+                            onChanged: (r) {
+                              setState(() {
+                                _region = r;
+                                // 切换区域时更新默认选中的股票
+                                _selectedHotStockCode = null;
+                                _updateDefaultSelection();
+                              });
+                            },
+                          ),
+                          const SizedBox(height: HomeTokens.sectionSpacing),
+                          HotStocksRow(
+                            region: _region,
+                            stocks: _allHotStocks,
+                            isLoading: _isLoadingHotStocks,
+                            selectedCode: _selectedHotStockCode,
+                            onStockSelected: (code) {
+                              setState(() {
+                                _selectedHotStockCode = code;
+                                _updateAutoPrompt();
+                              });
+                            },
+                          ),
+                          const SizedBox(height: HomeTokens.sectionSpacing),
+                        ] else ...[
+                          const SizedBox(height: 8),
+                        ],
+                        // 聊天消息列表（无初始气泡，提示直接显示在输入框）
+                        if (_feed.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: HomeTokens.pageHorizontal),
+                            child: Column(
+                              children: [
+                                for (final item in _feed) ...[
+                                  item.build(context, l10n: l10n),
+                                  const SizedBox(height: HomeTokens.messageSpacing),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: HomeTokens.sectionSpacing),
-                        Text(
-                          l10n.homeDataTitle,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            color: HomeTokens.textPrimary,
+                        // 聊天模式下隐藏偏好数据区域
+                        if (!_isChatMode) ...[
+                          const SizedBox(height: HomeTokens.sectionSpacing),
+                          Text(
+                            l10n.homeDataTitle,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              color: HomeTokens.textPrimary,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: HomeTokens.sectionSpacing),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: HomeTokens.pageHorizontal),
-                          child: _DataTags(),
-                        ),
+                          const SizedBox(height: HomeTokens.sectionSpacing),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: HomeTokens.pageHorizontal),
+                            child: DataTags(
+                              selectedKey: _selectedTagKey,
+                              onTagSelected: (key) {
+                                setState(() {
+                                  _selectedTagKey = key;
+                                  _updateAutoPrompt();
+                                });
+                              },
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 80),
                       ],
                     ),
                   ),
                 ),
-                _InputBar(
+                InputBar(
                   controller: _inputController,
                   attemptsText: l10n.homeDailyAttempts('10'),
                   disclaimerText: l10n.homeDisclaimer,
                   placeholder: l10n.homeInputPlaceholder,
+                  isStreaming: _isStreaming,
                   onSend: () {
                     _sendPrompt(_inputController.text);
                   },
+                  onStop: _stopStreaming,
                 ),
               ],
             ),
@@ -510,6 +755,8 @@ enum _FeedItemKind {
   indicators,
   supportResistance,
   strategy,
+  plan,
+  loading, // 加载中占位气泡
 }
 
 class _FeedItem {
@@ -525,15 +772,21 @@ class _FeedItem {
     this.indicatorGroups,
     this.supportResistance,
     this.strategyInfo,
+    this.planMessages,
   });
 
   factory _FeedItem.user(String text) => _FeedItem._(kind: _FeedItemKind.user, text: text);
+
+  factory _FeedItem.loading() => const _FeedItem._(kind: _FeedItemKind.loading);
 
   factory _FeedItem.assistant(String text, {bool isStreaming = false}) =>
       _FeedItem._(kind: _FeedItemKind.assistant, text: text, isStreaming: isStreaming);
 
   factory _FeedItem.chart(String symbol, {required _ChartData data}) =>
       _FeedItem._(kind: _FeedItemKind.chart, symbol: symbol, chartData: data);
+
+  factory _FeedItem.plan(Map<String, PlanMessageData> messages) =>
+      _FeedItem._(kind: _FeedItemKind.plan, planMessages: messages);
 
   factory _FeedItem.indicators({
     required String stock,
@@ -566,6 +819,7 @@ class _FeedItem {
   final List<TechnicalIndicatorGroup>? indicatorGroups;
   final SupportResistanceData? supportResistance;
   final _StrategyInfo? strategyInfo;
+  final Map<String, PlanMessageData>? planMessages;
 
   _FeedItem copyWith({String? text, bool? isStreaming}) {
     return _FeedItem._(
@@ -580,6 +834,7 @@ class _FeedItem {
       indicatorGroups: indicatorGroups,
       supportResistance: supportResistance,
       strategyInfo: strategyInfo,
+      planMessages: planMessages,
     );
   }
 
@@ -596,6 +851,7 @@ class _FeedItem {
       indicatorGroups: indicatorGroups,
       supportResistance: supportResistance,
       strategyInfo: strategyInfo,
+      planMessages: planMessages,
     );
   }
 
@@ -607,14 +863,19 @@ class _FeedItem {
         return ChatBubble.assistant(text: (text ?? '').isEmpty && isStreaming ? '...' : (text ?? ''));
       case _FeedItemKind.chart:
         final data = chartData ?? const _ChartData.loading();
+        final chartTitle = (symbol != null && symbol!.isNotEmpty)
+            ? l10n.chartRecentPriceTitle(symbol!)
+            : '';
         return ChartCard(
-          title: symbol ?? '',
+          title: chartTitle,
           priceText: data.priceText,
           changeText: data.changeText,
           changeColor: data.changeColor,
-          values: data.values,
+          points: data.points,
           isLoading: data.isLoading,
           onIntervalChange: data.onIntervalChange,
+          initialInterval: data.interval,
+          timezoneName: data.timezoneName,
         );
       case _FeedItemKind.indicators:
         final stock = indicatorStock ?? '';
@@ -641,18 +902,150 @@ class _FeedItem {
         final header = info.headerStock;
         final sym = header?.symbol ?? '';
         final qty = header?.quantityInt ?? 0;
-        final conditions = info.conditionLines;
+        final conditions = info.conditionsWithAction;
         return StrategyCard(
           quantity: qty,
           symbol: sym,
-          conditions: conditions,
+          conditionsWithAction: conditions,
           footerText: l10n.strategyCardFooter,
           onLiveTrade: null,
           onPaperTrade: () {},
           onQuickTest: () {},
           onEdit: () {},
         );
+
+      case _FeedItemKind.plan:
+        final messages = planMessages;
+        if (messages == null || messages.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return _PlanBubble(messages: messages);
+
+      case _FeedItemKind.loading:
+        return const _LoadingBubble();
     }
+  }
+}
+
+/// Plan气泡视图 - 显示所有计划消息
+class _PlanBubble extends StatelessWidget {
+  const _PlanBubble({required this.messages});
+
+  final Map<String, PlanMessageData> messages;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        decoration: BoxDecoration(
+          color: HomeTokens.assistantBubbleBg,
+          borderRadius: BorderRadius.circular(HomeTokens.bubbleRadius),
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final entry in messages.values)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      entry.isCompleted
+                          ? Icons.check_circle
+                          : Icons.access_time,
+                      color: entry.isCompleted
+                          ? const Color(0xFF4CAF50)
+                          : const Color(0xFFFF9800),
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        entry.message,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: HomeTokens.textPrimary,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Loading气泡视图 - 显示 1-3 个点的循环动效（对齐 iOS LoadingBubbleView）
+class _LoadingBubble extends StatefulWidget {
+  const _LoadingBubble();
+
+  @override
+  State<_LoadingBubble> createState() => _LoadingBubbleState();
+}
+
+class _LoadingBubbleState extends State<_LoadingBubble> {
+  Timer? _timer;
+  int _dotCount = 1; // 1, 2, 3 循环
+
+  @override
+  void initState() {
+    super.initState();
+    _startAnimating();
+  }
+
+  @override
+  void dispose() {
+    _stopAnimating();
+    super.dispose();
+  }
+
+  void _startAnimating() {
+    // 对齐 iOS: 每 0.4 秒切换
+    _timer = Timer.periodic(const Duration(milliseconds: 400), (_) {
+      if (mounted) {
+        setState(() {
+          // 1 -> 2 -> 3 -> 1 循环
+          _dotCount = (_dotCount % 3) + 1;
+        });
+      }
+    });
+  }
+
+  void _stopAnimating() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        decoration: BoxDecoration(
+          color: HomeTokens.assistantBubbleBg,
+          borderRadius: BorderRadius.circular(HomeTokens.bubbleRadius),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+        constraints: const BoxConstraints(minWidth: 50),
+        child: Text(
+          '.' * _dotCount,
+          style: const TextStyle(
+            fontSize: 16,
+            color: HomeTokens.textPrimary,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -662,23 +1055,28 @@ class _ChartData {
     required this.priceText,
     required this.changeText,
     required this.changeColor,
-    required this.values,
+    required this.points,
+    required this.timezoneName,
+    required this.interval,
     required this.onIntervalChange,
   });
 
-  const _ChartData.loading()
+  const _ChartData.loading({this.interval = ChartInterval.d1})
       : isLoading = true,
         priceText = '-',
         changeText = '--',
         changeColor = const Color(0xFF8E8E93),
-        values = null,
+        points = null,
+        timezoneName = null,
         onIntervalChange = null;
 
   final bool isLoading;
   final String priceText;
   final String changeText;
   final Color changeColor;
-  final List<double>? values;
+  final List<ChartPoint>? points;
+  final String? timezoneName;
+  final ChartInterval interval;
   final ValueChanged<ChartInterval>? onIntervalChange;
 }
 
@@ -718,186 +1116,6 @@ _ChartTimeRange _timeRange(DateTime nowUtc, ChartInterval interval) {
         interval: '1d',
       ),
   };
-}
-
-String _normalizeSymbolForApi(String symbol) {
-  final s = symbol.trim();
-  if (s.toLowerCase().endsWith('.hk')) return s.substring(0, s.length - 3);
-  if (s.toLowerCase().endsWith('.ss')) return s.substring(0, s.length - 3);
-  return s;
-}
-
-String _normalizeExchange(String? exchange, {required String fallbackSymbol}) {
-  final ex = (exchange ?? '').toUpperCase();
-  if (ex == 'NMS' || ex == 'NYSE' || ex == 'NASDAQ' || ex == 'AMEX') return 'US';
-
-  if (ex.isNotEmpty) return ex;
-
-  // Fallback: numeric codes are HK by convention.
-  final trimmed = fallbackSymbol.trim();
-  final isAllDigits = RegExp(r'^\d+$').hasMatch(trimmed);
-  return isAllDigits ? 'HK' : 'US';
-}
-
-String? _extractSymbolFromJson(Uint8List data) {
-  final map = _decodeJsonMap(data);
-  if (map == null) return null;
-  final v = map['stock'] ?? map['symbol'] ?? map['ticker'];
-  final s = v?.toString().trim();
-  if (s == null || s.isEmpty) return null;
-  return s;
-}
-
-Map<String, dynamic>? _decodeJsonMap(Uint8List data) {
-  try {
-    final text = utf8.decode(data, allowMalformed: true);
-    final obj = jsonDecode(text);
-    if (obj is Map<String, dynamic>) return obj;
-  } catch (_) {}
-  return null;
-}
-
-class _TechnicalIndicator {
-  const _TechnicalIndicator({
-    required this.key,
-    required this.groupLabel,
-    required this.shortLabel,
-    required this.value,
-    required this.tickInterval,
-    required this.datetime,
-    required this.stock,
-    required this.title,
-  });
-
-  final String key;
-  final String groupLabel;
-  final String shortLabel;
-  final double value;
-  final String tickInterval;
-  final String datetime;
-  final String stock;
-  final String title;
-}
-
-_TechnicalIndicator? _parseTechnicalIndicator(Uint8List data) {
-  final map = _decodeJsonMap(data);
-  if (map == null) return null;
-
-  final key = map['key']?.toString();
-  final groupLabel = map['group_label']?.toString();
-  final shortLabel = map['short_label']?.toString();
-  final tickInterval = map['tick_interval']?.toString();
-  final datetime = map['datetime']?.toString();
-  final stock = map['stock']?.toString();
-  final title = map['title']?.toString();
-
-  final value = _toDouble(map['value']);
-  if (key == null || key.isEmpty) return null;
-  if (groupLabel == null || groupLabel.isEmpty) return null;
-  if (shortLabel == null || shortLabel.isEmpty) return null;
-  if (tickInterval == null || tickInterval.isEmpty) return null;
-  if (datetime == null || datetime.isEmpty) return null;
-  if (stock == null || stock.isEmpty) return null;
-  if (title == null || title.isEmpty) return null;
-  if (value == null) return null;
-
-  return _TechnicalIndicator(
-    key: key,
-    groupLabel: groupLabel,
-    shortLabel: shortLabel,
-    value: value,
-    tickInterval: tickInterval,
-    datetime: datetime,
-    stock: stock,
-    title: title,
-  );
-}
-
-String _formatIndicatorValue(double v) {
-  // Keep compact like iOS labels: trim trailing zeros.
-  final fixed = v.toStringAsFixed(4);
-  return fixed.replaceFirst(RegExp(r'\.?0+$'), '');
-}
-
-double? _toDouble(Object? v) {
-  if (v is double) return v;
-  if (v is int) return v.toDouble();
-  if (v is String) return double.tryParse(v);
-  return null;
-}
-
-int? _toInt(Object? v) {
-  if (v is int) return v;
-  if (v is double) return v.toInt();
-  if (v is String) return int.tryParse(v) ?? double.tryParse(v)?.toInt();
-  return null;
-}
-
-SupportResistanceData? _parseSupportResistance(Uint8List data) {
-  final map = _decodeJsonMap(data);
-  if (map == null) return null;
-
-  final stock = map['stock']?.toString();
-  final datetime = map['datetime']?.toString();
-  final key = map['key']?.toString();
-  final definition = map['definition']?.toString() ?? '';
-
-  final value = _toDouble(map['value']);
-
-  final params = map['params'];
-  int? level;
-  if (params is Map) {
-    level = _toInt(params['level']);
-  }
-
-  if (stock == null || stock.isEmpty) return null;
-  if (datetime == null || datetime.isEmpty) return null;
-  if (key == null || key.isEmpty) return null;
-  if (value == null) return null;
-  if (level == null) return null;
-
-  final lvl = SupportResistanceLevel(level: level, value: value);
-  if (key == 'support_level') {
-    return SupportResistanceData(
-      stock: stock,
-      datetime: datetime,
-      definition: definition,
-      supportLevels: [lvl],
-      resistanceLevels: const [],
-    );
-  }
-  return SupportResistanceData(
-    stock: stock,
-    datetime: datetime,
-    definition: definition,
-    supportLevels: const [],
-    resistanceLevels: [lvl],
-  );
-}
-
-SupportResistanceData _mergeSupportResistance(SupportResistanceData a, SupportResistanceData b) {
-  // Same stock+datetime; merge levels with de-dup by level index.
-  final supportByLevel = <int, SupportResistanceLevel>{
-    for (final l in a.supportLevels) l.level: l,
-  };
-  final resistanceByLevel = <int, SupportResistanceLevel>{
-    for (final l in a.resistanceLevels) l.level: l,
-  };
-
-  for (final l in b.supportLevels) {
-    supportByLevel.putIfAbsent(l.level, () => l);
-  }
-  for (final l in b.resistanceLevels) {
-    resistanceByLevel.putIfAbsent(l.level, () => l);
-  }
-
-  final def = b.definition.trim().isNotEmpty ? b.definition : a.definition;
-
-  return a.copyWith(
-    definition: def,
-    supportLevels: supportByLevel.values.toList(growable: false),
-    resistanceLevels: resistanceByLevel.values.toList(growable: false),
-  );
 }
 
 class _StrategyInfo {
@@ -960,6 +1178,35 @@ class _StrategyInfo {
 
     return lines.where((e) => e.trim().isNotEmpty).toList(growable: false);
   }
+
+  /// 返回条件列表，每个条件包含类型（buy/sell）
+  List<StrategyConditionData> get conditionsWithAction {
+    final result = <StrategyConditionData>[];
+    for (final it in items) {
+      final action = it.action;
+      final nl = (it.conditionsNaturalLanguage ?? '').trim();
+      if (nl.isNotEmpty) {
+        result.add(StrategyConditionData(
+          text: nl,
+          actionKey: action?.key,
+          actionLabel: action?.label,
+        ));
+      } else {
+        // Fallback: render structured conditions if present.
+        for (final c in it.conditions) {
+          final rendered = c.renderedText;
+          if (rendered.isNotEmpty) {
+            result.add(StrategyConditionData(
+              text: rendered,
+              actionKey: action?.key,
+              actionLabel: action?.label,
+            ));
+          }
+        }
+      }
+    }
+    return result;
+  }
 }
 
 class _Strategylet {
@@ -1001,7 +1248,11 @@ class _Strategylet {
 }
 
 class _StrategyAction {
-  const _StrategyAction({required this.stocks});
+  const _StrategyAction({
+    required this.key,
+    required this.label,
+    required this.stocks,
+  });
 
   factory _StrategyAction.fromJson(Map<String, dynamic> json) {
     final raw = (json['stocks'] is List) ? (json['stocks'] as List) : const [];
@@ -1013,10 +1264,21 @@ class _StrategyAction {
         stocks.add(_StrategyStock.fromJson(e.cast<String, dynamic>()));
       }
     }
-    return _StrategyAction(stocks: stocks);
+    return _StrategyAction(
+      key: json['key']?.toString(),
+      label: json['label']?.toString(),
+      stocks: stocks,
+    );
   }
 
+  final String? key;
+  final String? label;
   final List<_StrategyStock> stocks;
+
+  /// 是否是买入
+  bool get isBuy => (key ?? '').toLowerCase() == 'buy';
+  /// 是否是卖出
+  bool get isSell => (key ?? '').toLowerCase() == 'sell';
 }
 
 class _StrategyStock {
@@ -1029,7 +1291,7 @@ class _StrategyStock {
   factory _StrategyStock.fromJson(Map<String, dynamic> json) {
     return _StrategyStock(
       symbol: json['symbol']?.toString(),
-      quantity: _toDouble(json['quantity']),
+      quantity: toDouble(json['quantity']),
       region: json['region']?.toString(),
     );
   }
@@ -1088,315 +1350,4 @@ class _StrategyCondition {
 
 extension ListFirstOrNull<T> on List<T> {
   T? get firstOrNull => isEmpty ? null : first;
-}
-
-class _RegionToggle extends StatelessWidget {
-  const _RegionToggle({
-    required this.region,
-    required this.onChanged,
-  });
-
-  final HomeRegion region;
-  final ValueChanged<HomeRegion> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Container(
-      width: HomeTokens.regionWidth,
-      height: HomeTokens.regionHeight,
-      decoration: BoxDecoration(
-        color: HomeTokens.regionBg,
-        borderRadius: BorderRadius.circular(HomeTokens.regionRadius),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _RegionButton(
-              title: l10n.homeRegionHk,
-              asset: 'assets/images/ic_hk.png',
-              selected: region == HomeRegion.hk,
-              onTap: () => onChanged(HomeRegion.hk),
-            ),
-          ),
-          Expanded(
-            child: _RegionButton(
-              title: l10n.homeRegionUs,
-              asset: 'assets/images/ic_us.png',
-              selected: region == HomeRegion.us,
-              onTap: () => onChanged(HomeRegion.us),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RegionButton extends StatelessWidget {
-  const _RegionButton({
-    required this.title,
-    required this.asset,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String title;
-  final String asset;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? HomeTokens.accent : Colors.transparent,
-      borderRadius: BorderRadius.circular(HomeTokens.regionRadius),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(HomeTokens.regionRadius),
-        onTap: onTap,
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(asset, width: 18, height: 18),
-              const SizedBox(width: 6),
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? Colors.white : HomeTokens.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HotStocksRow extends StatelessWidget {
-  const _HotStocksRow({required this.region});
-
-  final HomeRegion region;
-
-  @override
-  Widget build(BuildContext context) {
-    final items = region == HomeRegion.hk
-        ? const ['9988', '700', '3690', '1810', '1024']
-        : const ['AAPL', 'TSLA', 'NVDA', 'MSFT', 'META'];
-
-    return SizedBox(
-      height: HomeTokens.hotStockHeight,
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: HomeTokens.pageHorizontal),
-        scrollDirection: Axis.horizontal,
-        itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: HomeTokens.hotStockSpacing),
-        itemBuilder: (context, index) {
-          return _HotStockChip(code: items[index]);
-        },
-      ),
-    );
-  }
-}
-
-class _HotStockChip extends StatelessWidget {
-  const _HotStockChip({required this.code});
-
-  final String code;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: HomeTokens.hotStockHeight,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        color: HomeTokens.hotStockBg,
-        borderRadius: BorderRadius.circular(HomeTokens.hotStockRadius),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: HomeTokens.hotStockIconSize,
-            height: HomeTokens.hotStockIconSize,
-            decoration: const BoxDecoration(
-              color: Color.fromRGBO(255, 255, 255, 0.10),
-              shape: BoxShape.circle,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            code,
-            style: const TextStyle(
-              fontSize: 14,
-              color: HomeTokens.textPrimary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DataTags extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: const [
-        _TagRow(tags: ['RSI', 'MACD', 'Bollinger Bands']),
-        SizedBox(height: 16),
-        _TagRow(tags: ['Support/Resistance', 'Trend', 'Volume']),
-      ],
-    );
-  }
-}
-
-class _TagRow extends StatelessWidget {
-  const _TagRow({required this.tags});
-
-  final List<String> tags;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        for (final t in tags) ...[
-          Expanded(
-            child: Container(
-              height: 44,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: HomeTokens.buttonUnselectedBg,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Text(
-                t,
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: HomeTokens.textPrimary,
-                ),
-              ),
-            ),
-          ),
-          if (t != tags.last) const SizedBox(width: 12),
-        ],
-      ],
-    );
-  }
-}
-
-class _InputBar extends StatelessWidget {
-  const _InputBar({
-    required this.controller,
-    required this.attemptsText,
-    required this.disclaimerText,
-    required this.placeholder,
-    required this.onSend,
-  });
-
-  final TextEditingController controller;
-  final String attemptsText;
-  final String disclaimerText;
-  final String placeholder;
-  final VoidCallback onSend;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.only(left: 24, right: 24, bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: Text(
-                attemptsText,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: HomeTokens.textSecondary,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Container(
-              height: HomeTokens.inputHeight,
-              decoration: BoxDecoration(
-                color: HomeTokens.inputCardBg,
-                borderRadius: BorderRadius.circular(HomeTokens.inputRadius),
-                border: Border.all(color: HomeTokens.inputBorder, width: HomeTokens.inputBorderWidth),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(HomeTokens.inputRadius),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset('assets/images/home_textview_bg.png', fit: BoxFit.cover),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 16, left: 20, right: 16, bottom: 16),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: controller,
-                              maxLines: null,
-                              minLines: 1,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: HomeTokens.textPrimary,
-                                height: 1.25,
-                              ),
-                              decoration: InputDecoration(
-                                isCollapsed: true,
-                                border: InputBorder.none,
-                                hintText: placeholder,
-                                hintStyle: const TextStyle(
-                                  fontSize: 16,
-                                  color: HomeTokens.textTertiary,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          GestureDetector(
-                            onTap: onSend,
-                            child: SizedBox(
-                              width: HomeTokens.inputSendW,
-                              height: HomeTokens.inputSendH,
-                              child: Image.asset(
-                                'assets/images/home_send_btn.png',
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                disclaimerText,
-                style: const TextStyle(
-                  fontSize: 9,
-                  color: Color.fromRGBO(255, 255, 255, 0.70),
-                  height: 1.25,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

@@ -1,12 +1,12 @@
 {
   "appTitle": "q-chat",
 
-  "homeTitle": "Home",
-  "homeRegionHk": "HK",
-  "homeRegionUs": "US",
-  "homeDataTitle": "Data Preference",
+  "homeTitle": "Hot Stocks",
+  "homeRegionHk": "Hong Kong",
+  "homeRegionUs": "United States",
+  "homeDataTitle": "What data do you prefer?",
   "homeInputPlaceholder": "Ask anything about a stock…",
-  "homeDisclaimer": "Information provided is for reference only and does not constitute investment advice.",
+  "homeDisclaimer": "AI-generated content is for reference only and does not constitute investment advice.",
 
   "homeDailyAttempts": "Daily attempts: {value}",
   "@homeDailyAttempts": {
@@ -17,6 +17,16 @@
     }
   },
 
+  "homeTagRsi": "RSI",
+  "homeTagMacd": "MACD",
+  "homeTagPrice": "Price",
+  "homeTagVolume": "Volume",
+  "homeTagTimer": "Timer",
+  "homeTagTimeOfDay": "Time of Day",
+  "homeTagEarnings": "Earnings",
+  "homeTagBollingerBands": "Bollinger Bands",
+  "homeTagActivePattern": "Active Pattern",
+
   "strategyCardFooter": "Evaluated every minute.",
 
   "strategyActionQuickTest": "Quick Test",
@@ -24,11 +34,23 @@
   "strategyActionPaperTrade": "Paper Trade",
   "strategyActionEdit": "Edit",
 
+  "conditionBadgeBuy": "Buy",
+  "conditionBadgeSell": "Sell",
+
   "strategySharesOnlyFormat": "{count} shares",
   "@strategySharesOnlyFormat": {
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+
+  "chartRecentPriceTitle": "Recent Price Data for {stock}",
+  "@chartRecentPriceTitle": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
       }
     }
   },

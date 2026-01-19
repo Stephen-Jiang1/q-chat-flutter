@@ -12,28 +12,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'q-chat';
 
   @override
-  String get homeTitle => 'Home';
+  String get homeTitle => 'Hot Stocks';
 
   @override
-  String get homeRegionHk => 'HK';
+  String get homeRegionHk => 'Hong Kong';
 
   @override
-  String get homeRegionUs => 'US';
+  String get homeRegionUs => 'United States';
 
   @override
-  String get homeDataTitle => 'Data Preference';
+  String get homeDataTitle => 'What data do you prefer?';
 
   @override
   String get homeInputPlaceholder => 'Ask anything about a stock…';
 
   @override
   String get homeDisclaimer =>
-      'Information provided is for reference only and does not constitute investment advice.';
+      'AI-generated content is for reference only and does not constitute investment advice.';
 
   @override
   String homeDailyAttempts(String value) {
     return 'Daily attempts: $value';
   }
+
+  @override
+  String get homeTagRsi => 'RSI';
+
+  @override
+  String get homeTagMacd => 'MACD';
+
+  @override
+  String get homeTagPrice => 'Price';
+
+  @override
+  String get homeTagVolume => 'Volume';
+
+  @override
+  String get homeTagTimer => 'Timer';
+
+  @override
+  String get homeTagTimeOfDay => 'Time of Day';
+
+  @override
+  String get homeTagEarnings => 'Earnings';
+
+  @override
+  String get homeTagBollingerBands => 'Bollinger Bands';
+
+  @override
+  String get homeTagActivePattern => 'Active Pattern';
 
   @override
   String get strategyCardFooter => 'Evaluated every minute.';
@@ -51,8 +78,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get strategyActionEdit => 'Edit';
 
   @override
+  String get conditionBadgeBuy => 'Buy';
+
+  @override
+  String get conditionBadgeSell => 'Sell';
+
+  @override
   String strategySharesOnlyFormat(int count) {
     return '$count shares';
+  }
+
+  @override
+  String chartRecentPriceTitle(String stock) {
+    return 'Recent Price Data for $stock';
   }
 
   @override
