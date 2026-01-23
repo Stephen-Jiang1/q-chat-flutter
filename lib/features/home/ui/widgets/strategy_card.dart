@@ -3,22 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:q_chat_flutter/l10n/app_localizations.dart';
 
 import '../home_tokens.dart';
-
-/// 条件数据，包含显示文本和 action 类型
-class StrategyConditionData {
-  const StrategyConditionData({
-    required this.text,
-    this.actionKey,
-    this.actionLabel,
-  });
-
-  final String text;
-  final String? actionKey;
-  final String? actionLabel;
-
-  bool get isBuy => (actionKey ?? '').toLowerCase() == 'buy';
-  bool get isSell => (actionKey ?? '').toLowerCase() == 'sell';
-}
+import '../../models/strategy_models.dart';
 
 class StrategyCard extends StatelessWidget {
   const StrategyCard({

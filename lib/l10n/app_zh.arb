@@ -196,5 +196,78 @@
 
   "registerSuccessTitle": "注册成功",
   "registerSuccessDesc": "账号创建成功",
-  "registerSuccessCta": "开始使用"
+  "registerSuccessCta": "开始使用",
+
+  "strategyAgentTitle": "策略助手",
+  "strategyEditFieldStrategyName": "策略名称",
+  "strategyEditSectionAssets": "资产",
+  "strategyEditFieldStock": "股票",
+  "strategyEditPlaceholderSearchAssets": "输入股票代码或名称搜索...",
+  "strategyEditFieldQuantity": "数量",
+  "strategyEditPlaceholderEnterQuantity": "输入数量",
+  "strategyEditFieldShares": "股数",
+  "strategyConditionPlaceholder": "请输入条件",
+  "strategyActionAdd": "+ 添加动作",
+  "strategyActionBuy": "买入",
+  "strategyActionSell": "卖出",
+  "strategyActionTakeProfit": "止盈",
+  "strategyActionStopLoss": "止损",
+  "strategyEditErrorSaveFailed": "保存条件失败，请重试。",
+  "strategyEditAssetSharesFormat": "{quantity} 股 {symbol}",
+  "@strategyEditAssetSharesFormat": {
+    "placeholders": {
+      "quantity": {"type": "int"},
+      "symbol": {"type": "String"}
+    }
+  },
+  "commonSave": "保存",
+  "commonNext": "下一步",
+  "strategyDefaultName": "策略",
+
+  "strategyExecutionTitle": "运行策略",
+  "strategyExecutionSectionPortfolio": "组合",
+  "strategyExecutionSectionEstimatedMinCash": "预计最低资金",
+  "strategyExecutionDescBasedOnMarketPrices": "基于当前市场价格",
+  "strategyExecutionSectionInitialCash": "初始资金",
+  "strategyExecutionPlaceholderEnterAmount": "输入金额",
+  "strategyExecutionAccessibilitySwitchCurrency": "切换币种",
+  "strategyExecutionButtonRun": "运行策略",
+  "strategyExecutionWarningInsufficientForEstimatedRequired": "⚠️ 初始资金低于预计所需资金 {amount} {currency}。策略可能无法正常执行。",
+  "@strategyExecutionWarningInsufficientForEstimatedRequired": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  },
+  "strategyExecutionWarningUnableToEstimate": "⚠️ 无法估算所需资金，请确保资金充足。",
+  "strategyExecutionWarningInsufficientFundsAvailable": "⚠️ 资金不足。请降低目标资金或增加资金。可用：{amount} {currency}",
+  "@strategyExecutionWarningInsufficientFundsAvailable": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  },
+  "strategyExecutionLoadingCreatingStrategy": "正在创建策略...",
+  "strategyExecutionSuccessCreated": "策略创建成功。",
+  "strategyExecutionErrorCreateFailed": "创建策略失败：{error}",
+  "@strategyExecutionErrorCreateFailed": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "portfolioSelectTitle": "选择组合",
+  "portfolioBuyingPower": "购买力：",
+  "portfolioBuyingPowerAmount": "购买力：{amount} {currency}",
+  "tabAIAssistant": "AI助手",
+  "tabPortfolio": "持仓",
+  "tabOrders": "跟单",
+  "tabProfile": "我的",
+  "authRememberPassword": "记住密码",
+  "authAutoLogin": "自动登录",
+  "@portfolioBuyingPowerAmount": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
 }

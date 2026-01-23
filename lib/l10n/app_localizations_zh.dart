@@ -336,6 +336,148 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get registerSuccessCta => '开始使用';
+
+  @override
+  String get strategyAgentTitle => '策略助手';
+
+  @override
+  String get strategyEditFieldStrategyName => '策略名称';
+
+  @override
+  String get strategyEditSectionAssets => '资产';
+
+  @override
+  String get strategyEditFieldStock => '股票';
+
+  @override
+  String get strategyEditPlaceholderSearchAssets => '输入股票代码或名称搜索...';
+
+  @override
+  String get strategyEditFieldQuantity => '数量';
+
+  @override
+  String get strategyEditPlaceholderEnterQuantity => '输入数量';
+
+  @override
+  String get strategyEditFieldShares => '股数';
+
+  @override
+  String get strategyConditionPlaceholder => '请输入条件';
+
+  @override
+  String get strategyActionAdd => '+ 添加动作';
+
+  @override
+  String get strategyActionBuy => '买入';
+
+  @override
+  String get strategyActionSell => '卖出';
+
+  @override
+  String get strategyActionTakeProfit => '止盈';
+
+  @override
+  String get strategyActionStopLoss => '止损';
+
+  @override
+  String get strategyEditErrorSaveFailed => '保存条件失败，请重试。';
+
+  @override
+  String strategyEditAssetSharesFormat(int quantity, String symbol) {
+    return '$quantity 股 $symbol';
+  }
+
+  @override
+  String get commonSave => '保存';
+
+  @override
+  String get commonNext => '下一步';
+
+  @override
+  String get strategyDefaultName => '策略';
+
+  @override
+  String get strategyExecutionTitle => '运行策略';
+
+  @override
+  String get strategyExecutionSectionPortfolio => '组合';
+
+  @override
+  String get strategyExecutionSectionEstimatedMinCash => '预计最低资金';
+
+  @override
+  String get strategyExecutionDescBasedOnMarketPrices => '基于当前市场价格';
+
+  @override
+  String get strategyExecutionSectionInitialCash => '初始资金';
+
+  @override
+  String get strategyExecutionPlaceholderEnterAmount => '输入金额';
+
+  @override
+  String get strategyExecutionAccessibilitySwitchCurrency => '切换币种';
+
+  @override
+  String get strategyExecutionButtonRun => '运行策略';
+
+  @override
+  String strategyExecutionWarningInsufficientForEstimatedRequired(
+    String amount,
+    String currency,
+  ) {
+    return '⚠️ 初始资金低于预计所需资金 $amount $currency。策略可能无法正常执行。';
+  }
+
+  @override
+  String get strategyExecutionWarningUnableToEstimate => '⚠️ 无法估算所需资金，请确保资金充足。';
+
+  @override
+  String strategyExecutionWarningInsufficientFundsAvailable(
+    String amount,
+    String currency,
+  ) {
+    return '⚠️ 资金不足。请降低目标资金或增加资金。可用：$amount $currency';
+  }
+
+  @override
+  String get strategyExecutionLoadingCreatingStrategy => '正在创建策略...';
+
+  @override
+  String get strategyExecutionSuccessCreated => '策略创建成功。';
+
+  @override
+  String strategyExecutionErrorCreateFailed(String error) {
+    return '创建策略失败：$error';
+  }
+
+  @override
+  String get portfolioSelectTitle => '选择组合';
+
+  @override
+  String get portfolioBuyingPower => '购买力：';
+
+  @override
+  String portfolioBuyingPowerAmount(String amount, String currency) {
+    return '购买力：$amount $currency';
+  }
+
+  @override
+  String get tabAIAssistant => 'AI助手';
+
+  @override
+  String get tabPortfolio => '持仓';
+
+  @override
+  String get tabOrders => '跟单';
+
+  @override
+  String get tabProfile => '我的';
+
+  @override
+  String get authRememberPassword => '记住密码';
+
+  @override
+  String get authAutoLogin => '自动登录';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1004,4 +1146,146 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get registerSuccessCta => '開始使用';
+
+  @override
+  String get strategyAgentTitle => '策略助手';
+
+  @override
+  String get strategyEditFieldStrategyName => '策略名稱';
+
+  @override
+  String get strategyEditSectionAssets => '資產';
+
+  @override
+  String get strategyEditFieldStock => '股票';
+
+  @override
+  String get strategyEditPlaceholderSearchAssets => '輸入股票代碼或名稱搜尋...';
+
+  @override
+  String get strategyEditFieldQuantity => '數量';
+
+  @override
+  String get strategyEditPlaceholderEnterQuantity => '輸入數量';
+
+  @override
+  String get strategyEditFieldShares => '股數';
+
+  @override
+  String get strategyConditionPlaceholder => '請輸入條件';
+
+  @override
+  String get strategyActionAdd => '+ 添加動作';
+
+  @override
+  String get strategyActionBuy => '買入';
+
+  @override
+  String get strategyActionSell => '賣出';
+
+  @override
+  String get strategyActionTakeProfit => '止盈';
+
+  @override
+  String get strategyActionStopLoss => '止損';
+
+  @override
+  String get strategyEditErrorSaveFailed => '保存條件失敗，請重試。';
+
+  @override
+  String strategyEditAssetSharesFormat(int quantity, String symbol) {
+    return '$quantity 股 $symbol';
+  }
+
+  @override
+  String get commonSave => '保存';
+
+  @override
+  String get commonNext => '下一步';
+
+  @override
+  String get strategyDefaultName => '策略';
+
+  @override
+  String get strategyExecutionTitle => '運行策略';
+
+  @override
+  String get strategyExecutionSectionPortfolio => '組合';
+
+  @override
+  String get strategyExecutionSectionEstimatedMinCash => '預計最低資金';
+
+  @override
+  String get strategyExecutionDescBasedOnMarketPrices => '基於當前市場價格';
+
+  @override
+  String get strategyExecutionSectionInitialCash => '初始資金';
+
+  @override
+  String get strategyExecutionPlaceholderEnterAmount => '輸入金額';
+
+  @override
+  String get strategyExecutionAccessibilitySwitchCurrency => '切換幣種';
+
+  @override
+  String get strategyExecutionButtonRun => '運行策略';
+
+  @override
+  String strategyExecutionWarningInsufficientForEstimatedRequired(
+    String amount,
+    String currency,
+  ) {
+    return '⚠️ 初始資金低於預計所需資金 $amount $currency。策略可能無法正常執行。';
+  }
+
+  @override
+  String get strategyExecutionWarningUnableToEstimate => '⚠️ 無法估算所需資金，請確保資金充足。';
+
+  @override
+  String strategyExecutionWarningInsufficientFundsAvailable(
+    String amount,
+    String currency,
+  ) {
+    return '⚠️ 資金不足。請降低目標資金或增加資金。可用：$amount $currency';
+  }
+
+  @override
+  String get strategyExecutionLoadingCreatingStrategy => '正在創建策略...';
+
+  @override
+  String get strategyExecutionSuccessCreated => '策略創建成功。';
+
+  @override
+  String strategyExecutionErrorCreateFailed(String error) {
+    return '創建策略失敗：$error';
+  }
+
+  @override
+  String get portfolioSelectTitle => '選擇組合';
+
+  @override
+  String get portfolioBuyingPower => '購買力：';
+
+  @override
+  String portfolioBuyingPowerAmount(String amount, String currency) {
+    return '購買力：$amount $currency';
+  }
+
+  @override
+  String get tabAIAssistant => 'AI助手';
+
+  @override
+  String get tabPortfolio => '持倉';
+
+  @override
+  String get tabOrders => '跟單';
+
+  @override
+  String get tabProfile => '我的';
+
+  @override
+  String get authRememberPassword => '記住密碼';
+
+  @override
+  String get authAutoLogin => '自動登錄';
 }

@@ -11,11 +11,14 @@ class Api {
   static Endpoint handleOAuth() => const Endpoint(path: '/account/handle-oauth', method: HttpMethod.post, requiresAuth: false);
   static Endpoint register() => const Endpoint(path: '/account/register', method: HttpMethod.post, requiresAuth: false);
 
-  static Endpoint sendCode({required String email}) => Endpoint(
+  static Endpoint sendCode({required String email, String? purpose}) => Endpoint(
         path: '/account/send-code',
         method: HttpMethod.get,
         requiresAuth: false,
-        queryParameters: {'email': email},
+        queryParameters: {
+          'email': email,
+          if (purpose != null) 'purpose': purpose,
+        },
       );
 
   static Endpoint verifyCode({required String email, required String code}) => Endpoint(
@@ -49,7 +52,7 @@ class Api {
   static Endpoint stockDetail({required String symbol}) => Endpoint(
         path: '/stocks/$symbol',
         method: HttpMethod.get,
-        requiresAuth: false,
+        requiresAuth: true,  // 对齐iOS：需要认证
       );
 
   static Endpoint stockPrices({
@@ -62,7 +65,7 @@ class Api {
       Endpoint(
         path: '/stocks/prices',
         method: HttpMethod.get,
-        requiresAuth: false,
+        requiresAuth: true,  // 对齐iOS：需要认证
         queryParameters: {
           'exchange': exchange,
           'symbols': symbols,
@@ -75,7 +78,7 @@ class Api {
   static Endpoint stockPrice({required String symbols}) => Endpoint(
         path: '/stocks/price',
         method: HttpMethod.get,
-        requiresAuth: false,
+        requiresAuth: true,  // 对齐iOS：需要认证
         queryParameters: {'symbols': symbols},
       );
 
@@ -89,7 +92,7 @@ class Api {
   static Endpoint searchStocks({required String query}) => Endpoint(
         path: '/stocks/search',
         method: HttpMethod.get,
-        requiresAuth: false,
+        requiresAuth: true,  // 对齐iOS：需要认证
         queryParameters: {'query': query},
       );
 

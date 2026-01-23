@@ -1,11 +1,12 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:q_chat_flutter/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/networking/api_exception.dart';
 import '../auth_service.dart';
+import '../login_credential_store.dart';
 import '../models/email_auth_response.dart';
 import '../models/login_request.dart';
 import '../registration/verification_code_countdown_manager.dart';
@@ -13,7 +14,7 @@ import '../registration/verification_countdown_key.dart';
 import 'widgets/auth_ui.dart';
 import 'verify_email_page.dart';
 import 'forgot_password/forgot_password_page.dart';
-import '../../home/ui/home_page.dart';
+import '../../main_tab_page.dart';
 
 enum _AuthMode {
   emailOnly,
@@ -46,22 +47,80 @@ class _LoginLandingPageState extends State<LoginLandingPage> {
   bool _agreementChecked = true;
   String? _errorText;
 
+  // 记住密码和自动登录
+  bool _rememberPassword = false;
+  bool _autoLogin = false;
+  bool _hasAttemptedAutoLogin = false;
+
+  // SharedPreferences keys
+  static const _keyRememberPasswordEnabled = 'login.remember_password_enabled';
+  static const _keyAutoLoginEnabled = 'login.auto_login_enabled';
+  static const _keyAgreementAccepted = 'login.agreement_accepted';
+  static const _keySuppressAutoLogin = 'login.suppress_auto_login';
+
   @override
   void initState() {
     super.initState();
     _authService = widget.authService ?? AuthService();
-    if (kDebugMode) {
-      _emailController.text = 'quanttest5@yopmail.com';
-      _passwordController.text = 'Abcd1234!';
-      _mode = _AuthMode.passwordRequired;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_mode == _AuthMode.passwordRequired) {
-        _passwordFocus.requestFocus();
-      } else {
-        _emailFocus.requestFocus();
+    _restorePersistedLoginState();
+  }
+
+  /// 恢复保存的登录状态 - 对齐iOS
+  Future<void> _restorePersistedLoginState() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    // 恢复记住密码和自动登录选项状态
+    _rememberPassword = prefs.getBool(_keyRememberPasswordEnabled) ?? false;
+    _autoLogin = prefs.getBool(_keyAutoLoginEnabled) ?? false;
+    _agreementChecked = prefs.getBool(_keyAgreementAccepted) ?? false;
+
+    // 如果记住密码，加载凭证
+    if (_rememberPassword) {
+      final credential = await LoginCredentialStore.shared.load();
+      if (credential != null && 
+          credential.email.isNotEmpty && 
+          credential.password.isNotEmpty) {
+        _emailController.text = credential.email;
+        _passwordController.text = credential.password;
+        
+        if (mounted) {
+          setState(() {
+            _mode = _AuthMode.passwordRequired;
+          });
+        }
+
+        // 在界面出现后尝试自动登录
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _attemptAutoLoginIfNeeded(prefs);
+        });
+        return;
       }
+    }
+
+    // 默认聚焦邮箱输入框
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _emailFocus.requestFocus();
     });
+  }
+
+  /// 尝试自动登录 - 对齐iOS
+  Future<void> _attemptAutoLoginIfNeeded(SharedPreferences prefs) async {
+    if (_hasAttemptedAutoLogin) return;
+    if (!_rememberPassword) return;
+    if (!_autoLogin) return;
+    if (!_agreementChecked) return;
+    
+    final suppressAutoLogin = prefs.getBool(_keySuppressAutoLogin) ?? false;
+    if (suppressAutoLogin) return;
+
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    if (email.isEmpty || password.isEmpty) return;
+
+    _hasAttemptedAutoLogin = true;
+    
+    // 执行自动登录
+    await _performLogin(email);
   }
 
   @override
@@ -270,13 +329,17 @@ class _LoginLandingPageState extends State<LoginLandingPage> {
       await _authService.login(LoginRequest(email: email, password: password));
       if (!mounted) return;
 
+      // 登录成功后保存凭证 - 对齐iOS
+      await _persistCredentialAfterSuccessfulLogin(email, password);
+      if (!mounted) return;
+
       setState(() {
         _isLoading = false;
         _errorText = null;
       });
 
       await Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const HomePage()),
+        MaterialPageRoute(builder: (_) => const MainTabPage()),
       );
     } catch (e) {
       if (!mounted) return;
@@ -287,7 +350,34 @@ class _LoginLandingPageState extends State<LoginLandingPage> {
     }
   }
 
-  void _backToRegister() {
+  /// 登录成功后保存凭证 - 对齐iOS
+  Future<void> _persistCredentialAfterSuccessfulLogin(String email, String password) async {
+    final prefs = await SharedPreferences.getInstance();
+    
+    // 清除自动登录抑制标志
+    await prefs.setBool(_keySuppressAutoLogin, false);
+
+    // 只在密码模式下保存凭证
+    if (_mode == _AuthMode.passwordRequired) {
+      if (_rememberPassword && email.isNotEmpty && password.isNotEmpty) {
+        // 保存凭证到安全存储
+        await LoginCredentialStore.shared.save(email: email, password: password);
+        await prefs.setBool(_keyRememberPasswordEnabled, true);
+        await prefs.setBool(_keyAutoLoginEnabled, _autoLogin);
+      } else {
+        // 清除凭证
+        await LoginCredentialStore.shared.clear();
+        await prefs.setBool(_keyRememberPasswordEnabled, false);
+        await prefs.setBool(_keyAutoLoginEnabled, false);
+      }
+    }
+  }
+
+  void _backToRegister() async {
+    // 设置抑制自动登录标志 - 对齐iOS
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keySuppressAutoLogin, true);
+
     setState(() {
       _mode = _AuthMode.emailOnly;
       _passwordController.text = '';
@@ -337,33 +427,54 @@ class _LoginLandingPageState extends State<LoginLandingPage> {
         children: [
           const AuthBackground(showImage: true, gridOverlayAlpha: 0.15),
           SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: _LoginCard(
-                  isLoading: _isLoading,
-                  title: l10n.authCardTitle,
-                  subtitle: l10n.authCardSubtitle,
-                  showPassword: showPassword,
-                  primaryTitle: primaryTitle,
-                  errorText: _errorText,
-                  emailController: _emailController,
-                  passwordController: _passwordController,
-                  emailFocus: _emailFocus,
-                  passwordFocus: _passwordFocus,
-                  agreementChecked: _agreementChecked,
-                  onAgreementChanged: (v) {
-                    setState(() {
-                      _agreementChecked = v;
-                    });
-                  },
-                  onPrimaryPressed: _handlePrimaryCta,
-                  onForgotPassword: showPassword ? _openForgotPassword : null,
-                  onBackToRegister: showPassword ? _backToRegister : null,
-                  onTapUserAgreement: () => _openUrlStub('https://www.quantphemes.com/terms'),
-                  onTapPrivacy: () => _openUrlStub('https://www.quantphemes.com/privacy'),
-                ),
-              ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+                return SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                    child: Center(
+                      child: _LoginCard(
+                        isLoading: _isLoading,
+                        title: l10n.authCardTitle,
+                        subtitle: l10n.authCardSubtitle,
+                        showPassword: showPassword,
+                        primaryTitle: primaryTitle,
+                        errorText: _errorText,
+                        emailController: _emailController,
+                        passwordController: _passwordController,
+                        emailFocus: _emailFocus,
+                        passwordFocus: _passwordFocus,
+                        agreementChecked: _agreementChecked,
+                        rememberPassword: _rememberPassword,
+                        autoLogin: _autoLogin,
+                        onAgreementChanged: (v) {
+                          setState(() {
+                            _agreementChecked = v;
+                          });
+                        },
+                        onRememberPasswordChanged: (v) {
+                          setState(() {
+                            _rememberPassword = v;
+                            if (!v) _autoLogin = false;
+                          });
+                        },
+                        onAutoLoginChanged: (v) {
+                          setState(() {
+                            _autoLogin = v;
+                          });
+                        },
+                        onPrimaryPressed: _handlePrimaryCta,
+                        onForgotPassword: showPassword ? _openForgotPassword : null,
+                        onBackToRegister: showPassword ? _backToRegister : null,
+                        onTapUserAgreement: () => _openUrlStub('https://www.quantphemes.com/terms'),
+                        onTapPrivacy: () => _openUrlStub('https://www.quantphemes.com/privacy'),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -385,7 +496,11 @@ class _LoginCard extends StatelessWidget {
     required this.emailFocus,
     required this.passwordFocus,
     required this.agreementChecked,
+    required this.rememberPassword,
+    required this.autoLogin,
     required this.onAgreementChanged,
+    required this.onRememberPasswordChanged,
+    required this.onAutoLoginChanged,
     required this.onPrimaryPressed,
     required this.onForgotPassword,
     required this.onBackToRegister,
@@ -399,6 +514,8 @@ class _LoginCard extends StatelessWidget {
   final bool showPassword;
   final String primaryTitle;
   final String? errorText;
+  final bool rememberPassword;
+  final bool autoLogin;
 
   final TextEditingController emailController;
   final TextEditingController passwordController;
@@ -407,6 +524,8 @@ class _LoginCard extends StatelessWidget {
 
   final bool agreementChecked;
   final ValueChanged<bool> onAgreementChanged;
+  final ValueChanged<bool> onRememberPasswordChanged;
+  final ValueChanged<bool> onAutoLoginChanged;
 
   final VoidCallback onPrimaryPressed;
   final VoidCallback? onForgotPassword;
@@ -547,6 +666,32 @@ class _LoginCard extends StatelessWidget {
                   textInputAction: TextInputAction.done,
                   onSubmitted: onPrimaryPressed,
                 ),
+                const SizedBox(height: 12),
+                // 记住密码和自动登录选项行
+                Row(
+                  children: [
+                    // 记住密码
+                    Expanded(
+                      child: _buildCheckboxOption(
+                        value: rememberPassword,
+                        label: l10n.authRememberPassword,
+                        onChanged: isLoading ? null : onRememberPasswordChanged,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    // 自动登录
+                    Expanded(
+                      child: Opacity(
+                        opacity: rememberPassword ? 1.0 : 0.4,
+                        child: _buildCheckboxOption(
+                          value: autoLogin,
+                          label: l10n.authAutoLogin,
+                          onChanged: rememberPassword && !isLoading ? onAutoLoginChanged : null,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 8),
                 Align(
                   alignment: Alignment.centerRight,
@@ -624,6 +769,46 @@ class _LoginCard extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+
+  /// 构建复选框选项
+  static Widget _buildCheckboxOption({
+    required bool value,
+    required String label,
+    required ValueChanged<bool>? onChanged,
+  }) {
+    return GestureDetector(
+      onTap: onChanged != null ? () => onChanged(!value) : null,
+      behavior: HitTestBehavior.opaque,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: Checkbox(
+              value: value,
+              onChanged: onChanged != null ? (v) => onChanged(v ?? false) : null,
+              activeColor: const Color(0xFF007AFF),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.5), width: 1.5),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.85),
+                fontSize: 13,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

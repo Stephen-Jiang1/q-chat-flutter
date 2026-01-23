@@ -54,11 +54,21 @@ mixin SSEEventHandlerMixin<T extends StatefulWidget> on State<T> {
 
   /// 检查事件是否已处理（去重）
   bool isEventProcessed(SSEEvent event) {
-    final id = event.id;
-    if (id != null && id.isNotEmpty) {
-      if (processedEventIds.contains(id)) return true;
-      processedEventIds.add(id);
+    // Prefer explicit event id when available
+    var id = event.id;
+    // If no id provided by server, derive a stable fingerprint from type+data
+    if (id == null || id.isEmpty) {
+      try {
+        final payload = '${event.type}:' + base64Encode(event.data);
+        id = payload;
+      } catch (_) {
+        // If encoding fails, treat as not processed to avoid false positives
+        return false;
+      }
     }
+
+    if (processedEventIds.contains(id)) return true;
+    processedEventIds.add(id);
     return false;
   }
 
@@ -397,13 +407,17 @@ String normalizeSymbolForApi(String symbol) {
 
 /// 规范化交易所代码
 String normalizeExchange(String? exchange, {required String fallbackSymbol}) {
-  final ex = (exchange ?? '').toUpperCase();
-  if (ex == 'NMS' || ex == 'NYSE' || ex == 'NASDAQ' || ex == 'AMEX') return 'US';
+  final symbol = fallbackSymbol.trim();
+  final upperSymbol = symbol.toUpperCase();
+  if (upperSymbol.startsWith('^')) return 'WI';
+  if (upperSymbol.endsWith('.HK')) return 'HK';
+  if (upperSymbol.endsWith('.SS')) return 'CN';
 
+  final ex = (exchange ?? '').toUpperCase();
+  if (ex == 'NMS' || ex == 'NYSE' || ex == 'NASDAQ' || ex == 'AMEX' || ex == 'US') return 'US';
   if (ex.isNotEmpty) return ex;
 
   // Fallback: numeric codes are HK by convention.
-  final trimmed = fallbackSymbol.trim();
-  final isAllDigits = RegExp(r'^\d+$').hasMatch(trimmed);
+  final isAllDigits = RegExp(r'^\d+$').hasMatch(symbol);
   return isAllDigits ? 'HK' : 'US';
 }

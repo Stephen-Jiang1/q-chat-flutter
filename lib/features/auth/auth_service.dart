@@ -47,9 +47,9 @@ class AuthService {
     return data;
   }
 
-  Future<bool> sendCode({required String email}) async {
+  Future<bool> sendCode({required String email, String? purpose}) async {
     final resp = await _apiClient.request<Map<String, dynamic>>(
-      Api.sendCode(email: email),
+      Api.sendCode(email: email, purpose: purpose),
       decoder: (json) {
         if (json is Map<String, dynamic>) return json;
         if (json is Map<String, Object?>) return json.cast<String, dynamic>();

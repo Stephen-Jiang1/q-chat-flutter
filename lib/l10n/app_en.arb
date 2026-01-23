@@ -197,4 +197,77 @@
   ,"registerSuccessTitle": "You're all set"
   ,"registerSuccessDesc": "Your account has been created successfully."
   ,"registerSuccessCta": "Start"
+
+  ,"strategyAgentTitle": "Strategy Agent"
+  ,"strategyEditFieldStrategyName": "Strategy Name"
+  ,"strategyEditSectionAssets": "Assets"
+  ,"strategyEditFieldStock": "Stock"
+  ,"strategyEditPlaceholderSearchAssets": "Enter stock code or name to search..."
+  ,"strategyEditFieldQuantity": "Quantity"
+  ,"strategyEditPlaceholderEnterQuantity": "Enter quantity"
+  ,"strategyEditFieldShares": "shares"
+  ,"strategyConditionPlaceholder": "Enter condition"
+  ,"strategyActionAdd": "+ Add Action"
+  ,"strategyActionBuy": "Buy"
+  ,"strategyActionSell": "Sell"
+  ,"strategyActionTakeProfit": "Take Profit"
+  ,"strategyActionStopLoss": "Stop Loss"
+  ,"strategyEditErrorSaveFailed": "Failed to save condition, please try again."
+  ,"strategyEditAssetSharesFormat": "{quantity} shares {symbol}"
+  ,"@strategyEditAssetSharesFormat": {
+    "placeholders": {
+      "quantity": {"type": "int"},
+      "symbol": {"type": "String"}
+    }
+  }
+  ,"commonSave": "Save"
+  ,"commonNext": "Next"
+  ,"strategyDefaultName": "Strategy"
+
+  ,"strategyExecutionTitle": "Run Strategy"
+  ,"strategyExecutionSectionPortfolio": "Portfolio"
+  ,"strategyExecutionSectionEstimatedMinCash": "Estimated Minimum Cash"
+  ,"strategyExecutionDescBasedOnMarketPrices": "Based on current market prices"
+  ,"strategyExecutionSectionInitialCash": "Initial Cash"
+  ,"strategyExecutionPlaceholderEnterAmount": "Enter amount"
+  ,"strategyExecutionAccessibilitySwitchCurrency": "Switch currency"
+  ,"strategyExecutionButtonRun": "Run Strategy"
+  ,"strategyExecutionWarningInsufficientForEstimatedRequired": "⚠️ Initial cash is below estimated required {amount} {currency}. Strategy may not execute properly."
+  ,"@strategyExecutionWarningInsufficientForEstimatedRequired": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
+  ,"strategyExecutionWarningUnableToEstimate": "⚠️ Unable to estimate required cash, please ensure sufficient funds."
+  ,"strategyExecutionWarningInsufficientFundsAvailable": "⚠️ Insufficient funds. Please reduce target amount or add funds. Available: {amount} {currency}"
+  ,"@strategyExecutionWarningInsufficientFundsAvailable": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
+  ,"strategyExecutionLoadingCreatingStrategy": "Creating strategy..."
+  ,"strategyExecutionSuccessCreated": "Strategy created successfully."
+  ,"strategyExecutionErrorCreateFailed": "Failed to create strategy: {error}"
+  ,"@strategyExecutionErrorCreateFailed": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
+  ,"portfolioSelectTitle": "Select Portfolio"
+  ,"portfolioBuyingPower": "Buying Power: "
+  ,"portfolioBuyingPowerAmount": "Buying Power: {amount} {currency}"
+  ,"@portfolioBuyingPowerAmount": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
+  ,"tabAIAssistant": "AI Assistant"
+  ,"tabPortfolio": "Portfolio"
+  ,"tabOrders": "Orders"
+  ,"tabProfile": "Profile"
+  ,"authRememberPassword": "Remember Password"
+  ,"authAutoLogin": "Auto Login"
 }

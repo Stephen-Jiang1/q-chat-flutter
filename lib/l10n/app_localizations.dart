@@ -715,6 +715,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start'**
   String get registerSuccessCta;
+
+  /// No description provided for @strategyAgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy Agent'**
+  String get strategyAgentTitle;
+
+  /// No description provided for @strategyEditFieldStrategyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy Name'**
+  String get strategyEditFieldStrategyName;
+
+  /// No description provided for @strategyEditSectionAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Assets'**
+  String get strategyEditSectionAssets;
+
+  /// No description provided for @strategyEditFieldStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get strategyEditFieldStock;
+
+  /// No description provided for @strategyEditPlaceholderSearchAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter stock code or name to search...'**
+  String get strategyEditPlaceholderSearchAssets;
+
+  /// No description provided for @strategyEditFieldQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get strategyEditFieldQuantity;
+
+  /// No description provided for @strategyEditPlaceholderEnterQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter quantity'**
+  String get strategyEditPlaceholderEnterQuantity;
+
+  /// No description provided for @strategyEditFieldShares.
+  ///
+  /// In en, this message translates to:
+  /// **'shares'**
+  String get strategyEditFieldShares;
+
+  /// No description provided for @strategyConditionPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter condition'**
+  String get strategyConditionPlaceholder;
+
+  /// No description provided for @strategyActionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add Action'**
+  String get strategyActionAdd;
+
+  /// No description provided for @strategyActionBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get strategyActionBuy;
+
+  /// No description provided for @strategyActionSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get strategyActionSell;
+
+  /// No description provided for @strategyActionTakeProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Profit'**
+  String get strategyActionTakeProfit;
+
+  /// No description provided for @strategyActionStopLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Loss'**
+  String get strategyActionStopLoss;
+
+  /// No description provided for @strategyEditErrorSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save condition, please try again.'**
+  String get strategyEditErrorSaveFailed;
+
+  /// No description provided for @strategyEditAssetSharesFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} shares {symbol}'**
+  String strategyEditAssetSharesFormat(int quantity, String symbol);
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @commonNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get commonNext;
+
+  /// No description provided for @strategyDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy'**
+  String get strategyDefaultName;
+
+  /// No description provided for @strategyExecutionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run Strategy'**
+  String get strategyExecutionTitle;
+
+  /// No description provided for @strategyExecutionSectionPortfolio.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio'**
+  String get strategyExecutionSectionPortfolio;
+
+  /// No description provided for @strategyExecutionSectionEstimatedMinCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Minimum Cash'**
+  String get strategyExecutionSectionEstimatedMinCash;
+
+  /// No description provided for @strategyExecutionDescBasedOnMarketPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on current market prices'**
+  String get strategyExecutionDescBasedOnMarketPrices;
+
+  /// No description provided for @strategyExecutionSectionInitialCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Cash'**
+  String get strategyExecutionSectionInitialCash;
+
+  /// No description provided for @strategyExecutionPlaceholderEnterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter amount'**
+  String get strategyExecutionPlaceholderEnterAmount;
+
+  /// No description provided for @strategyExecutionAccessibilitySwitchCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch currency'**
+  String get strategyExecutionAccessibilitySwitchCurrency;
+
+  /// No description provided for @strategyExecutionButtonRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run Strategy'**
+  String get strategyExecutionButtonRun;
+
+  /// No description provided for @strategyExecutionWarningInsufficientForEstimatedRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Initial cash is below estimated required {amount} {currency}. Strategy may not execute properly.'**
+  String strategyExecutionWarningInsufficientForEstimatedRequired(
+    String amount,
+    String currency,
+  );
+
+  /// No description provided for @strategyExecutionWarningUnableToEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Unable to estimate required cash, please ensure sufficient funds.'**
+  String get strategyExecutionWarningUnableToEstimate;
+
+  /// No description provided for @strategyExecutionWarningInsufficientFundsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Insufficient funds. Please reduce target amount or add funds. Available: {amount} {currency}'**
+  String strategyExecutionWarningInsufficientFundsAvailable(
+    String amount,
+    String currency,
+  );
+
+  /// No description provided for @strategyExecutionLoadingCreatingStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating strategy...'**
+  String get strategyExecutionLoadingCreatingStrategy;
+
+  /// No description provided for @strategyExecutionSuccessCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy created successfully.'**
+  String get strategyExecutionSuccessCreated;
+
+  /// No description provided for @strategyExecutionErrorCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create strategy: {error}'**
+  String strategyExecutionErrorCreateFailed(String error);
+
+  /// No description provided for @portfolioSelectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Portfolio'**
+  String get portfolioSelectTitle;
+
+  /// No description provided for @portfolioBuyingPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying Power: '**
+  String get portfolioBuyingPower;
+
+  /// No description provided for @portfolioBuyingPowerAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying Power: {amount} {currency}'**
+  String portfolioBuyingPowerAmount(String amount, String currency);
+
+  /// No description provided for @tabAIAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assistant'**
+  String get tabAIAssistant;
+
+  /// No description provided for @tabPortfolio.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio'**
+  String get tabPortfolio;
+
+  /// No description provided for @tabOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get tabOrders;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// No description provided for @authRememberPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember Password'**
+  String get authRememberPassword;
+
+  /// No description provided for @authAutoLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Login'**
+  String get authAutoLogin;
 }
 
 class _AppLocalizationsDelegate

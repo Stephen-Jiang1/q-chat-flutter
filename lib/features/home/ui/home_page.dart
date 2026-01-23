@@ -7,11 +7,13 @@ import '../chat/chat_service.dart';
 import '../chat/sse_event.dart';
 import '../chat/sse_stream.dart';
 import '../models/hot_stocks_models.dart';
+import '../models/strategy_models.dart';
 import '../services/home_service.dart';
 import '../services/stocks_service.dart';
 
 import 'home_tokens.dart';
 import 'mixins/sse_event_handler_mixin.dart';
+import 'strategy_edit_page.dart';
 import 'widgets/chat_bubble.dart';
 import 'widgets/chart_card.dart';
 import 'widgets/data_tags.dart';
@@ -41,6 +43,7 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
   String? _chatId;
   SSEStreamHandle? _stream;
   bool _isStreaming = false; // 是否正在流式输出
+  bool _hasCompletedCurrentMessage = false; // 防止 message_end/complete 重复处理
 
   final List<_FeedItem> _feed = <_FeedItem>[];
   int? _streamingAssistantIndex;
@@ -205,6 +208,7 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
     // 重置plan状态，确保新一轮对话的plan显示在最下方
     _pendingPlanMessages.clear();
     _currentPlanIndex = null;
+    _hasCompletedCurrentMessage = false;
 
     setState(() {
       _feed.add(_FeedItem.user(trimmed));
@@ -284,6 +288,8 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
         
         if (hasNewPlan) {
           setState(() {
+            // 非文本消息输出时，移除占位 loading bubble
+            _removeLoadingBubble();
             // 如果还没有plan bubble，创建一个
             if (_currentPlanIndex == null) {
               // Plan应该在用户消息之后，message之前
@@ -363,6 +369,8 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
 
   /// 显示待处理的结构化内容（图表、技术指标、策略卡片等）
   void _displayPendingStructuredContent() {
+    if (_hasCompletedCurrentMessage) return;
+    _hasCompletedCurrentMessage = true;
     int? chartIndex;
     // 使用 mixin 提供的方法获取指标数据
     final indicatorGroupsSnapshot = getPendingIndicatorGroups();
@@ -371,12 +379,14 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
     final indicatorTimeTextSnapshot = getPendingIndicatorTimeText();
 
     // 获取策略信息（如果有）
-    _StrategyInfo? strategyInfo;
+    StrategyInfo? strategyInfo;
     if (pendingStrategyJson != null) {
-      strategyInfo = _StrategyInfo.fromJson(pendingStrategyJson!);
+      strategyInfo = StrategyInfo.fromJson(pendingStrategyJson!);
     }
 
     setState(() {
+      // 结构化内容输出时，移除占位 loading bubble
+      _removeLoadingBubble();
       _isStreaming = false; // 流式输出完成
       _finalizeStreamingAssistant();
 
@@ -415,6 +425,10 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
       clearPendingStrategy();
     });
     _scrollToBottom();
+
+    // 对齐iOS：流结束后主动关闭，避免自动重连导致重复卡片
+    _stream?.cancel();
+    _stream = null;
 
     if (chartIndex != null) {
       _loadChartAt(chartIndex!, interval: ChartInterval.d1);
@@ -488,8 +502,9 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
         final historyEnd = range.start;
         final historyStart = historyEnd.subtract(const Duration(days: 14));
         double? startPrice;
+        List<OhlcPoint> history = const [];
         try {
-          final history = await _stocksService.fetchPrices(
+          history = await _stocksService.fetchPrices(
             exchange: exchange,
             symbol: normalizedSymbol,
             interval: '1d',
@@ -501,9 +516,31 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
           // Ignore history failures; fallback below.
         }
 
-        if (main.isEmpty) throw StateError('No price series');
-        final current = main.last.close;
-        startPrice ??= main.first.close;
+        final chartSeries = main.isNotEmpty ? main : history;
+        if (chartSeries.isEmpty) {
+          if (!mounted) return;
+          setState(() {
+            final old = _feed[index];
+            _feed[index] = old.copyWithChart(
+              _ChartData(
+                isLoading: false,
+                priceText: '-',
+                changeText: '--',
+                changeColor: const Color(0xFF8E8E93),
+                points: const [],
+                timezoneName: detail.exchangeTimezoneName ?? detail.timezone,
+                interval: interval,
+                onIntervalChange: (newInterval) {
+                  _loadChartAt(index, interval: newInterval);
+                },
+              ),
+            );
+          });
+          return;
+        }
+
+        final current = chartSeries.last.close;
+        startPrice ??= chartSeries.first.close;
 
         final delta = current - startPrice;
         final pct = startPrice == 0 ? 0.0 : (delta / startPrice) * 100.0;
@@ -516,7 +553,9 @@ class _HomePageState extends State<HomePage> with SSEEventHandlerMixin {
             ? const Color(0xFF25A750)
             : (delta < 0 ? const Color(0xFFF53636) : const Color(0xFF8E8E93));
 
-        final points = main.map((e) => ChartPoint(timestamp: e.timestamp, value: e.close)).toList(growable: false);
+        final points = chartSeries
+          .map((e) => ChartPoint(timestamp: e.timestamp, value: e.close))
+          .toList(growable: false);
         final timezoneName = detail.exchangeTimezoneName ?? detail.timezone;
 
         if (!mounted) return;
@@ -802,7 +841,7 @@ class _FeedItem {
         indicatorGroups: groups,
       );
 
-  factory _FeedItem.strategy(_StrategyInfo info) =>
+  factory _FeedItem.strategy(StrategyInfo info) =>
       _FeedItem._(kind: _FeedItemKind.strategy, strategyInfo: info);
 
   factory _FeedItem.supportResistance(SupportResistanceData data) =>
@@ -818,7 +857,7 @@ class _FeedItem {
   final String? indicatorTimeText;
   final List<TechnicalIndicatorGroup>? indicatorGroups;
   final SupportResistanceData? supportResistance;
-  final _StrategyInfo? strategyInfo;
+  final StrategyInfo? strategyInfo;
   final Map<String, PlanMessageData>? planMessages;
 
   _FeedItem copyWith({String? text, bool? isStreaming}) {
@@ -911,7 +950,13 @@ class _FeedItem {
           onLiveTrade: null,
           onPaperTrade: () {},
           onQuickTest: () {},
-          onEdit: () {},
+          onEdit: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => StrategyEditPage(strategyInfo: info),
+              ),
+            );
+          },
         );
 
       case _FeedItemKind.plan:
@@ -1118,236 +1163,3 @@ _ChartTimeRange _timeRange(DateTime nowUtc, ChartInterval interval) {
   };
 }
 
-class _StrategyInfo {
-  const _StrategyInfo({
-    required this.strategyId,
-    required this.name,
-    required this.items,
-  });
-
-  factory _StrategyInfo.fromJson(Map<String, dynamic> json) {
-    final rawItems = (json['strategylets'] is List)
-        ? (json['strategylets'] as List)
-        : (json['components'] is List)
-            ? (json['components'] as List)
-            : const [];
-
-    final items = <_Strategylet>[];
-    for (final e in rawItems) {
-      if (e is Map<String, dynamic>) {
-        items.add(_Strategylet.fromJson(e));
-      } else if (e is Map) {
-        items.add(_Strategylet.fromJson(e.cast<String, dynamic>()));
-      }
-    }
-
-    return _StrategyInfo(
-      strategyId: json['strategy_id']?.toString() ?? json['strategyId']?.toString(),
-      name: json['name']?.toString(),
-      items: items,
-    );
-  }
-
-  final String? strategyId;
-  final String? name;
-  final List<_Strategylet> items;
-
-  _StrategyStock? get headerStock {
-    for (final it in items) {
-      final s = it.action?.stocks.firstOrNull;
-      if (s != null && (s.symbol ?? '').trim().isNotEmpty) return s;
-    }
-    return null;
-  }
-
-  List<String> get conditionLines {
-    final lines = <String>[];
-    for (final it in items) {
-      final nl = (it.conditionsNaturalLanguage ?? '').trim();
-      if (nl.isNotEmpty) {
-        lines.addAll(nl.split(RegExp(r'\r?\n')).map((e) => e.trim()).where((e) => e.isNotEmpty));
-        continue;
-      }
-
-      // Fallback: render structured conditions if present.
-      for (final c in it.conditions) {
-        final rendered = c.renderedText;
-        if (rendered.isNotEmpty) lines.add(rendered);
-      }
-    }
-
-    return lines.where((e) => e.trim().isNotEmpty).toList(growable: false);
-  }
-
-  /// 返回条件列表，每个条件包含类型（buy/sell）
-  List<StrategyConditionData> get conditionsWithAction {
-    final result = <StrategyConditionData>[];
-    for (final it in items) {
-      final action = it.action;
-      final nl = (it.conditionsNaturalLanguage ?? '').trim();
-      if (nl.isNotEmpty) {
-        result.add(StrategyConditionData(
-          text: nl,
-          actionKey: action?.key,
-          actionLabel: action?.label,
-        ));
-      } else {
-        // Fallback: render structured conditions if present.
-        for (final c in it.conditions) {
-          final rendered = c.renderedText;
-          if (rendered.isNotEmpty) {
-            result.add(StrategyConditionData(
-              text: rendered,
-              actionKey: action?.key,
-              actionLabel: action?.label,
-            ));
-          }
-        }
-      }
-    }
-    return result;
-  }
-}
-
-class _Strategylet {
-  const _Strategylet({
-    required this.conditionsNaturalLanguage,
-    required this.conditions,
-    required this.action,
-  });
-
-  factory _Strategylet.fromJson(Map<String, dynamic> json) {
-    final rawConditions = (json['conditions'] is List) ? (json['conditions'] as List) : const [];
-    final conditions = <_StrategyCondition>[];
-    for (final e in rawConditions) {
-      if (e is Map<String, dynamic>) {
-        conditions.add(_StrategyCondition.fromJson(e));
-      } else if (e is Map) {
-        conditions.add(_StrategyCondition.fromJson(e.cast<String, dynamic>()));
-      }
-    }
-
-    final actionJson = json['action'];
-    _StrategyAction? action;
-    if (actionJson is Map<String, dynamic>) {
-      action = _StrategyAction.fromJson(actionJson);
-    } else if (actionJson is Map) {
-      action = _StrategyAction.fromJson(actionJson.cast<String, dynamic>());
-    }
-
-    return _Strategylet(
-      conditionsNaturalLanguage: json['conditions_natural_language']?.toString(),
-      conditions: conditions,
-      action: action,
-    );
-  }
-
-  final String? conditionsNaturalLanguage;
-  final List<_StrategyCondition> conditions;
-  final _StrategyAction? action;
-}
-
-class _StrategyAction {
-  const _StrategyAction({
-    required this.key,
-    required this.label,
-    required this.stocks,
-  });
-
-  factory _StrategyAction.fromJson(Map<String, dynamic> json) {
-    final raw = (json['stocks'] is List) ? (json['stocks'] as List) : const [];
-    final stocks = <_StrategyStock>[];
-    for (final e in raw) {
-      if (e is Map<String, dynamic>) {
-        stocks.add(_StrategyStock.fromJson(e));
-      } else if (e is Map) {
-        stocks.add(_StrategyStock.fromJson(e.cast<String, dynamic>()));
-      }
-    }
-    return _StrategyAction(
-      key: json['key']?.toString(),
-      label: json['label']?.toString(),
-      stocks: stocks,
-    );
-  }
-
-  final String? key;
-  final String? label;
-  final List<_StrategyStock> stocks;
-
-  /// 是否是买入
-  bool get isBuy => (key ?? '').toLowerCase() == 'buy';
-  /// 是否是卖出
-  bool get isSell => (key ?? '').toLowerCase() == 'sell';
-}
-
-class _StrategyStock {
-  const _StrategyStock({
-    required this.symbol,
-    required this.quantity,
-    required this.region,
-  });
-
-  factory _StrategyStock.fromJson(Map<String, dynamic> json) {
-    return _StrategyStock(
-      symbol: json['symbol']?.toString(),
-      quantity: toDouble(json['quantity']),
-      region: json['region']?.toString(),
-    );
-  }
-
-  final String? symbol;
-  final double? quantity;
-  final String? region;
-
-  int get quantityInt => (quantity ?? 0).toInt();
-}
-
-class _StrategyCondition {
-  const _StrategyCondition({
-    required this.targetLabel,
-    required this.sourceLabel,
-    required this.operatorLabel,
-  });
-
-  factory _StrategyCondition.fromJson(Map<String, dynamic> json) {
-    String? labelFromWrapper(Object? wrapper) {
-      if (wrapper is Map) {
-        final indicator = wrapper['indicator'];
-        if (indicator is Map) {
-          final label = indicator['label']?.toString();
-          if (label != null && label.trim().isNotEmpty) return label;
-        }
-      }
-      return null;
-    }
-
-    final operatorJson = json['operator'];
-    String? opLabel;
-    if (operatorJson is Map) {
-      opLabel = operatorJson['label']?.toString() ?? operatorJson['key']?.toString();
-    }
-
-    return _StrategyCondition(
-      targetLabel: labelFromWrapper(json['target']),
-      sourceLabel: labelFromWrapper(json['source']),
-      operatorLabel: opLabel,
-    );
-  }
-
-  final String? targetLabel;
-  final String? sourceLabel;
-  final String? operatorLabel;
-
-  String get renderedText {
-    final t = (targetLabel ?? '').trim();
-    final s = (sourceLabel ?? '').trim();
-    final op = (operatorLabel ?? '').trim();
-    final parts = [t, op, s].where((e) => e.isNotEmpty).toList(growable: false);
-    return parts.join(' ');
-  }
-}
-
-extension ListFirstOrNull<T> on List<T> {
-  T? get firstOrNull => isEmpty ? null : first;
-}

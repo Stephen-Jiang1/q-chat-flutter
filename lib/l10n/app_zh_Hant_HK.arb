@@ -197,4 +197,77 @@
   ,"registerSuccessTitle": "註冊成功"
   ,"registerSuccessDesc": "帳號建立成功"
   ,"registerSuccessCta": "開始使用"
+
+  ,"strategyAgentTitle": "策略助手"
+  ,"strategyEditFieldStrategyName": "策略名稱"
+  ,"strategyEditSectionAssets": "資產"
+  ,"strategyEditFieldStock": "股票"
+  ,"strategyEditPlaceholderSearchAssets": "輸入股票代碼或名稱搜尋..."
+  ,"strategyEditFieldQuantity": "數量"
+  ,"strategyEditPlaceholderEnterQuantity": "輸入數量"
+  ,"strategyEditFieldShares": "股數"
+  ,"strategyConditionPlaceholder": "請輸入條件"
+  ,"strategyActionAdd": "+ 添加動作"
+  ,"strategyActionBuy": "買入"
+  ,"strategyActionSell": "賣出"
+  ,"strategyActionTakeProfit": "止盈"
+  ,"strategyActionStopLoss": "止損"
+  ,"strategyEditErrorSaveFailed": "保存條件失敗，請重試。"
+  ,"strategyEditAssetSharesFormat": "{quantity} 股 {symbol}"
+  ,"@strategyEditAssetSharesFormat": {
+    "placeholders": {
+      "quantity": {"type": "int"},
+      "symbol": {"type": "String"}
+    }
+  }
+  ,"commonSave": "保存"
+  ,"commonNext": "下一步"
+  ,"strategyDefaultName": "策略"
+
+  ,"strategyExecutionTitle": "運行策略"
+  ,"strategyExecutionSectionPortfolio": "組合"
+  ,"strategyExecutionSectionEstimatedMinCash": "預計最低資金"
+  ,"strategyExecutionDescBasedOnMarketPrices": "基於當前市場價格"
+  ,"strategyExecutionSectionInitialCash": "初始資金"
+  ,"strategyExecutionPlaceholderEnterAmount": "輸入金額"
+  ,"strategyExecutionAccessibilitySwitchCurrency": "切換幣種"
+  ,"strategyExecutionButtonRun": "運行策略"
+  ,"strategyExecutionWarningInsufficientForEstimatedRequired": "⚠️ 初始資金低於預計所需資金 {amount} {currency}。策略可能無法正常執行。"
+  ,"@strategyExecutionWarningInsufficientForEstimatedRequired": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
+  ,"strategyExecutionWarningUnableToEstimate": "⚠️ 無法估算所需資金，請確保資金充足。"
+  ,"strategyExecutionWarningInsufficientFundsAvailable": "⚠️ 資金不足。請降低目標資金或增加資金。可用：{amount} {currency}"
+  ,"@strategyExecutionWarningInsufficientFundsAvailable": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
+  ,"strategyExecutionLoadingCreatingStrategy": "正在創建策略..."
+  ,"strategyExecutionSuccessCreated": "策略創建成功。"
+  ,"strategyExecutionErrorCreateFailed": "創建策略失敗：{error}"
+  ,"@strategyExecutionErrorCreateFailed": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
+  ,"portfolioSelectTitle": "選擇組合"
+  ,"portfolioBuyingPower": "購買力："
+  ,"portfolioBuyingPowerAmount": "購買力：{amount} {currency}"
+  ,"tabAIAssistant": "AI助手"
+  ,"tabPortfolio": "持倉"
+  ,"tabOrders": "跟單"
+  ,"tabProfile": "我的"
+  ,"authRememberPassword": "記住密碼"
+  ,"authAutoLogin": "自動登錄"
+  ,"@portfolioBuyingPowerAmount": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "currency": {"type": "String"}
+    }
+  }
 }

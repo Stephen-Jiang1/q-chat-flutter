@@ -231,13 +231,27 @@ class _LineChartState extends State<_LineChart> {
     final points = widget.points;
     final hasRealData = points != null && points.length >= 2;
     
-    // 修复：当isLoading=true或没有真实数据时，不显示placeholder曲线，只显示loading指示器
-    if (widget.isLoading || !hasRealData) {
+    // loading 状态
+    if (widget.isLoading) {
       return const Center(
         child: SizedBox(
           width: 18,
           height: 18,
           child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      );
+    }
+
+    // 无数据时显示空状态文案
+    if (!hasRealData) {
+      return const Center(
+        child: Text(
+          'No chart data available.',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       );
     }

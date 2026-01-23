@@ -341,4 +341,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerSuccessCta => 'Start';
+
+  @override
+  String get strategyAgentTitle => 'Strategy Agent';
+
+  @override
+  String get strategyEditFieldStrategyName => 'Strategy Name';
+
+  @override
+  String get strategyEditSectionAssets => 'Assets';
+
+  @override
+  String get strategyEditFieldStock => 'Stock';
+
+  @override
+  String get strategyEditPlaceholderSearchAssets =>
+      'Enter stock code or name to search...';
+
+  @override
+  String get strategyEditFieldQuantity => 'Quantity';
+
+  @override
+  String get strategyEditPlaceholderEnterQuantity => 'Enter quantity';
+
+  @override
+  String get strategyEditFieldShares => 'shares';
+
+  @override
+  String get strategyConditionPlaceholder => 'Enter condition';
+
+  @override
+  String get strategyActionAdd => '+ Add Action';
+
+  @override
+  String get strategyActionBuy => 'Buy';
+
+  @override
+  String get strategyActionSell => 'Sell';
+
+  @override
+  String get strategyActionTakeProfit => 'Take Profit';
+
+  @override
+  String get strategyActionStopLoss => 'Stop Loss';
+
+  @override
+  String get strategyEditErrorSaveFailed =>
+      'Failed to save condition, please try again.';
+
+  @override
+  String strategyEditAssetSharesFormat(int quantity, String symbol) {
+    return '$quantity shares $symbol';
+  }
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonNext => 'Next';
+
+  @override
+  String get strategyDefaultName => 'Strategy';
+
+  @override
+  String get strategyExecutionTitle => 'Run Strategy';
+
+  @override
+  String get strategyExecutionSectionPortfolio => 'Portfolio';
+
+  @override
+  String get strategyExecutionSectionEstimatedMinCash =>
+      'Estimated Minimum Cash';
+
+  @override
+  String get strategyExecutionDescBasedOnMarketPrices =>
+      'Based on current market prices';
+
+  @override
+  String get strategyExecutionSectionInitialCash => 'Initial Cash';
+
+  @override
+  String get strategyExecutionPlaceholderEnterAmount => 'Enter amount';
+
+  @override
+  String get strategyExecutionAccessibilitySwitchCurrency => 'Switch currency';
+
+  @override
+  String get strategyExecutionButtonRun => 'Run Strategy';
+
+  @override
+  String strategyExecutionWarningInsufficientForEstimatedRequired(
+    String amount,
+    String currency,
+  ) {
+    return '⚠️ Initial cash is below estimated required $amount $currency. Strategy may not execute properly.';
+  }
+
+  @override
+  String get strategyExecutionWarningUnableToEstimate =>
+      '⚠️ Unable to estimate required cash, please ensure sufficient funds.';
+
+  @override
+  String strategyExecutionWarningInsufficientFundsAvailable(
+    String amount,
+    String currency,
+  ) {
+    return '⚠️ Insufficient funds. Please reduce target amount or add funds. Available: $amount $currency';
+  }
+
+  @override
+  String get strategyExecutionLoadingCreatingStrategy => 'Creating strategy...';
+
+  @override
+  String get strategyExecutionSuccessCreated =>
+      'Strategy created successfully.';
+
+  @override
+  String strategyExecutionErrorCreateFailed(String error) {
+    return 'Failed to create strategy: $error';
+  }
+
+  @override
+  String get portfolioSelectTitle => 'Select Portfolio';
+
+  @override
+  String get portfolioBuyingPower => 'Buying Power: ';
+
+  @override
+  String portfolioBuyingPowerAmount(String amount, String currency) {
+    return 'Buying Power: $amount $currency';
+  }
+
+  @override
+  String get tabAIAssistant => 'AI Assistant';
+
+  @override
+  String get tabPortfolio => 'Portfolio';
+
+  @override
+  String get tabOrders => 'Orders';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get authRememberPassword => 'Remember Password';
+
+  @override
+  String get authAutoLogin => 'Auto Login';
 }
