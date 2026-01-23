@@ -489,4 +489,206 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authAutoLogin => 'Auto Login';
+
+  @override
+  String get mySubscriptionPlan => 'Subscription Plan';
+
+  @override
+  String get myLanguage => 'Language';
+
+  @override
+  String get myTheme => 'Theme';
+
+  @override
+  String get myThemeAutomatic => 'Automatic';
+
+  @override
+  String get myThemeLight => 'Light';
+
+  @override
+  String get myThemeDark => 'Dark';
+
+  @override
+  String get myAccount => 'Account';
+
+  @override
+  String get myManagePassword => 'Manage Password';
+
+  @override
+  String get myReferral => 'Referral';
+
+  @override
+  String get myContactUs => 'Contact Us';
+
+  @override
+  String get myHelpCenter => 'Help Center';
+
+  @override
+  String get myLogout => 'Log Out';
+
+  @override
+  String get myLogoutConfirm => 'Are you sure you want to log out?';
+
+  @override
+  String get commonConfirm => 'Confirm';
+
+  @override
+  String get commonComingSoon => 'Coming Soon';
+
+  @override
+  String get contactName => 'Name';
+
+  @override
+  String get contactNamePlaceholder => 'Enter your name';
+
+  @override
+  String get contactEmail => 'Email';
+
+  @override
+  String get contactEmailPlaceholder => 'Enter your email';
+
+  @override
+  String get contactMessage => 'Message';
+
+  @override
+  String get contactMessagePlaceholder =>
+      'Enter your message (min 5 characters)';
+
+  @override
+  String get contactSubmitSuccess => 'Message sent successfully!';
+
+  @override
+  String get contactSubmitError => 'Failed to send message. Please try again.';
+
+  @override
+  String get passwordChangeTitle => 'Change Password';
+
+  @override
+  String get passwordCurrent => 'Current Password';
+
+  @override
+  String get passwordNew => 'New Password';
+
+  @override
+  String get passwordConfirm => 'Confirm Password';
+
+  @override
+  String get passwordPlaceholderCurrent => 'Enter current password';
+
+  @override
+  String get passwordPlaceholderNew => 'Enter new password';
+
+  @override
+  String get passwordPlaceholderConfirm => 'Confirm new password';
+
+  @override
+  String get passwordForgot => 'Forgot Password?';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get passwordRuleLength => '8-128 characters';
+
+  @override
+  String get passwordRuleNumber => 'At least 1 number';
+
+  @override
+  String get passwordRuleUpper => 'At least 1 uppercase letter';
+
+  @override
+  String get passwordUpdatedSuccess => 'Password updated successfully';
+
+  @override
+  String get accountProfilePicture => 'Profile Picture';
+
+  @override
+  String get accountName => 'Name';
+
+  @override
+  String get accountGender => 'Gender';
+
+  @override
+  String get accountPhone => 'Phone';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get referralLinkTitle => 'Your Referral Link';
+
+  @override
+  String get referralShare => 'Share';
+
+  @override
+  String get referralGenerate => 'Generate Code';
+
+  @override
+  String get referralCopied => 'Referral link copied to clipboard';
+
+  @override
+  String get referralHintLink =>
+      'Share your referral link with friends and earn rewards when they sign up.';
+
+  @override
+  String get referralVerifyTitle => 'Employee Verification';
+
+  @override
+  String get referralPlaceholderCorporateEmail => 'Corporate email address';
+
+  @override
+  String get referralVerify => 'Verify';
+
+  @override
+  String get referralHintVerify =>
+      'Verify your corporate email to unlock employee benefits.';
+
+  @override
+  String get subscriptionHeaderTitle => 'Upgrade Your Experience';
+
+  @override
+  String get subscriptionFeaturesHeader => 'Plan Features';
+
+  @override
+  String get subscriptionCtaSubscribeNow => 'Subscribe Now';
+
+  @override
+  String get subscriptionCtaChangeSubscription => 'Change Subscription';
+
+  @override
+  String get subscriptionCancelButton => 'Cancel Subscription';
+
+  @override
+  String get subscriptionCancelConfirmTitle => 'Cancel Subscription';
+
+  @override
+  String get subscriptionCancelConfirmMessage =>
+      'Are you sure you want to cancel your subscription? You will lose access to premium features at the end of your billing period.';
+
+  @override
+  String get subscriptionCancelConfirmCancel => 'Keep Subscription';
+
+  @override
+  String get subscriptionCancelConfirmOk => 'Cancel Subscription';
+
+  @override
+  String get billingMonthly => 'Monthly';
+
+  @override
+  String get billingAnnually => 'Annually';
+
+  @override
+  String get trialBannerPrefix => '7 days free trial of';
+
+  @override
+  String get trialBannerSuffix => 'plan';
+
+  @override
+  String get featureDailyTests => 'Daily Tests';
+
+  @override
+  String get featurePaperPortfolios => 'Paper Portfolios';
+
+  @override
+  String get featureAutomation => 'Automation Strategies';
 }

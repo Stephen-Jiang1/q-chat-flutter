@@ -973,6 +973,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto Login'**
   String get authAutoLogin;
+
+  /// No description provided for @mySubscriptionPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Plan'**
+  String get mySubscriptionPlan;
+
+  /// No description provided for @myLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get myLanguage;
+
+  /// No description provided for @myTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get myTheme;
+
+  /// No description provided for @myThemeAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get myThemeAutomatic;
+
+  /// No description provided for @myThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get myThemeLight;
+
+  /// No description provided for @myThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get myThemeDark;
+
+  /// No description provided for @myAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get myAccount;
+
+  /// No description provided for @myManagePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Password'**
+  String get myManagePassword;
+
+  /// No description provided for @myReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral'**
+  String get myReferral;
+
+  /// No description provided for @myContactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get myContactUs;
+
+  /// No description provided for @myHelpCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Center'**
+  String get myHelpCenter;
+
+  /// No description provided for @myLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get myLogout;
+
+  /// No description provided for @myLogoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get myLogoutConfirm;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get commonConfirm;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get commonComingSoon;
+
+  /// No description provided for @contactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get contactName;
+
+  /// No description provided for @contactNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get contactNamePlaceholder;
+
+  /// No description provided for @contactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get contactEmail;
+
+  /// No description provided for @contactEmailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get contactEmailPlaceholder;
+
+  /// No description provided for @contactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get contactMessage;
+
+  /// No description provided for @contactMessagePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your message (min 5 characters)'**
+  String get contactMessagePlaceholder;
+
+  /// No description provided for @contactSubmitSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent successfully!'**
+  String get contactSubmitSuccess;
+
+  /// No description provided for @contactSubmitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send message. Please try again.'**
+  String get contactSubmitError;
+
+  /// No description provided for @passwordChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get passwordChangeTitle;
+
+  /// No description provided for @passwordCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get passwordCurrent;
+
+  /// No description provided for @passwordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get passwordNew;
+
+  /// No description provided for @passwordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get passwordConfirm;
+
+  /// No description provided for @passwordPlaceholderCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter current password'**
+  String get passwordPlaceholderCurrent;
+
+  /// No description provided for @passwordPlaceholderNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter new password'**
+  String get passwordPlaceholderNew;
+
+  /// No description provided for @passwordPlaceholderConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get passwordPlaceholderConfirm;
+
+  /// No description provided for @passwordForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get passwordForgot;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordMismatch;
+
+  /// No description provided for @passwordRuleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'8-128 characters'**
+  String get passwordRuleLength;
+
+  /// No description provided for @passwordRuleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 1 number'**
+  String get passwordRuleNumber;
+
+  /// No description provided for @passwordRuleUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 1 uppercase letter'**
+  String get passwordRuleUpper;
+
+  /// No description provided for @passwordUpdatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated successfully'**
+  String get passwordUpdatedSuccess;
+
+  /// No description provided for @accountProfilePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Picture'**
+  String get accountProfilePicture;
+
+  /// No description provided for @accountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get accountName;
+
+  /// No description provided for @accountGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get accountGender;
+
+  /// No description provided for @accountPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get accountPhone;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @referralLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Referral Link'**
+  String get referralLinkTitle;
+
+  /// No description provided for @referralShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get referralShare;
+
+  /// No description provided for @referralGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Code'**
+  String get referralGenerate;
+
+  /// No description provided for @referralCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral link copied to clipboard'**
+  String get referralCopied;
+
+  /// No description provided for @referralHintLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your referral link with friends and earn rewards when they sign up.'**
+  String get referralHintLink;
+
+  /// No description provided for @referralVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee Verification'**
+  String get referralVerifyTitle;
+
+  /// No description provided for @referralPlaceholderCorporateEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Corporate email address'**
+  String get referralPlaceholderCorporateEmail;
+
+  /// No description provided for @referralVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get referralVerify;
+
+  /// No description provided for @referralHintVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your corporate email to unlock employee benefits.'**
+  String get referralHintVerify;
+
+  /// No description provided for @subscriptionHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade Your Experience'**
+  String get subscriptionHeaderTitle;
+
+  /// No description provided for @subscriptionFeaturesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Features'**
+  String get subscriptionFeaturesHeader;
+
+  /// No description provided for @subscriptionCtaSubscribeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe Now'**
+  String get subscriptionCtaSubscribeNow;
+
+  /// No description provided for @subscriptionCtaChangeSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Subscription'**
+  String get subscriptionCtaChangeSubscription;
+
+  /// No description provided for @subscriptionCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subscriptionCancelButton;
+
+  /// No description provided for @subscriptionCancelConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subscriptionCancelConfirmTitle;
+
+  /// No description provided for @subscriptionCancelConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel your subscription? You will lose access to premium features at the end of your billing period.'**
+  String get subscriptionCancelConfirmMessage;
+
+  /// No description provided for @subscriptionCancelConfirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Subscription'**
+  String get subscriptionCancelConfirmCancel;
+
+  /// No description provided for @subscriptionCancelConfirmOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subscriptionCancelConfirmOk;
+
+  /// No description provided for @billingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get billingMonthly;
+
+  /// No description provided for @billingAnnually.
+  ///
+  /// In en, this message translates to:
+  /// **'Annually'**
+  String get billingAnnually;
+
+  /// No description provided for @trialBannerPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days free trial of'**
+  String get trialBannerPrefix;
+
+  /// No description provided for @trialBannerSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'plan'**
+  String get trialBannerSuffix;
+
+  /// No description provided for @featureDailyTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Tests'**
+  String get featureDailyTests;
+
+  /// No description provided for @featurePaperPortfolios.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper Portfolios'**
+  String get featurePaperPortfolios;
+
+  /// No description provided for @featureAutomation.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation Strategies'**
+  String get featureAutomation;
 }
 
 class _AppLocalizationsDelegate

@@ -252,6 +252,8 @@ class Api {
       );
 
   static Endpoint subscriptionCurrent() => const Endpoint(path: '/subscription/current', method: HttpMethod.post, requiresAuth: true);
+  static Endpoint subscriptionCancel() => const Endpoint(path: '/subscription/cancel', method: HttpMethod.post, requiresAuth: true);
+  static Endpoint subscriptionResubscribe() => const Endpoint(path: '/subscription/resubscribe', method: HttpMethod.post, requiresAuth: true);
 
   // Referral
   static Endpoint referralGenerateCode() => const Endpoint(path: '/referral/generate-code', method: HttpMethod.post, requiresAuth: true);

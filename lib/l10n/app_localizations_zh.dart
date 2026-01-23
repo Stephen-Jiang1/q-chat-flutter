@@ -478,6 +478,205 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get authAutoLogin => '自动登录';
+
+  @override
+  String get mySubscriptionPlan => '订阅计划';
+
+  @override
+  String get myLanguage => '语言';
+
+  @override
+  String get myTheme => '主题';
+
+  @override
+  String get myThemeAutomatic => '自动';
+
+  @override
+  String get myThemeLight => '浅色';
+
+  @override
+  String get myThemeDark => '深色';
+
+  @override
+  String get myAccount => '账户';
+
+  @override
+  String get myManagePassword => '管理密码';
+
+  @override
+  String get myReferral => '推荐码';
+
+  @override
+  String get myContactUs => '联系我们';
+
+  @override
+  String get myHelpCenter => '帮助中心';
+
+  @override
+  String get myLogout => '退出登录';
+
+  @override
+  String get myLogoutConfirm => '确定要退出登录吗？';
+
+  @override
+  String get commonConfirm => '确认';
+
+  @override
+  String get commonComingSoon => '即将推出';
+
+  @override
+  String get contactName => '姓名';
+
+  @override
+  String get contactNamePlaceholder => '请输入姓名';
+
+  @override
+  String get contactEmail => '邮箱';
+
+  @override
+  String get contactEmailPlaceholder => '请输入邮箱';
+
+  @override
+  String get contactMessage => '留言';
+
+  @override
+  String get contactMessagePlaceholder => '请输入留言（至少5个字符）';
+
+  @override
+  String get contactSubmitSuccess => '消息发送成功！';
+
+  @override
+  String get contactSubmitError => '发送失败，请重试。';
+
+  @override
+  String get passwordChangeTitle => '修改密码';
+
+  @override
+  String get passwordCurrent => '当前密码';
+
+  @override
+  String get passwordNew => '新密码';
+
+  @override
+  String get passwordConfirm => '确认密码';
+
+  @override
+  String get passwordPlaceholderCurrent => '请输入当前密码';
+
+  @override
+  String get passwordPlaceholderNew => '请输入新密码';
+
+  @override
+  String get passwordPlaceholderConfirm => '请确认新密码';
+
+  @override
+  String get passwordForgot => '忘记密码？';
+
+  @override
+  String get passwordMismatch => '两次输入的密码不一致';
+
+  @override
+  String get passwordRuleLength => '8-128位字符';
+
+  @override
+  String get passwordRuleNumber => '至少1个数字';
+
+  @override
+  String get passwordRuleUpper => '至少1个大写字母';
+
+  @override
+  String get passwordUpdatedSuccess => '密码修改成功';
+
+  @override
+  String get accountProfilePicture => '头像';
+
+  @override
+  String get accountName => '姓名';
+
+  @override
+  String get accountGender => '性别';
+
+  @override
+  String get accountPhone => '手机号';
+
+  @override
+  String get accountEmail => '邮箱';
+
+  @override
+  String get referralLinkTitle => '你的推荐链接';
+
+  @override
+  String get referralShare => '分享';
+
+  @override
+  String get referralGenerate => '生成推荐码';
+
+  @override
+  String get referralCopied => '推荐链接已复制到剪贴板';
+
+  @override
+  String get referralHintLink => '分享推荐链接给朋友，好友注册成功后可获得奖励。';
+
+  @override
+  String get referralVerifyTitle => '员工验证';
+
+  @override
+  String get referralPlaceholderCorporateEmail => '企业邮箱地址';
+
+  @override
+  String get referralVerify => '验证';
+
+  @override
+  String get referralHintVerify => '验证企业邮箱以解锁员工福利。';
+
+  @override
+  String get subscriptionHeaderTitle => '升级您的体验';
+
+  @override
+  String get subscriptionFeaturesHeader => '计划功能';
+
+  @override
+  String get subscriptionCtaSubscribeNow => '立即订阅';
+
+  @override
+  String get subscriptionCtaChangeSubscription => '更改订阅';
+
+  @override
+  String get subscriptionCancelButton => '取消订阅';
+
+  @override
+  String get subscriptionCancelConfirmTitle => '取消订阅';
+
+  @override
+  String get subscriptionCancelConfirmMessage =>
+      '确定要取消订阅吗？您将在当前计费周期结束后失去高级功能的访问权限。';
+
+  @override
+  String get subscriptionCancelConfirmCancel => '保留订阅';
+
+  @override
+  String get subscriptionCancelConfirmOk => '取消订阅';
+
+  @override
+  String get billingMonthly => '按月计费';
+
+  @override
+  String get billingAnnually => '按年计费';
+
+  @override
+  String get trialBannerPrefix => '7天免费试用';
+
+  @override
+  String get trialBannerSuffix => '计划';
+
+  @override
+  String get featureDailyTests => '每日快速测试';
+
+  @override
+  String get featurePaperPortfolios => '模拟交易组合';
+
+  @override
+  String get featureAutomation => '策略自动化总数';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -812,6 +1011,205 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get registerSuccessCta => '开始使用';
+
+  @override
+  String get mySubscriptionPlan => '订阅计划';
+
+  @override
+  String get myLanguage => '语言';
+
+  @override
+  String get myTheme => '主题';
+
+  @override
+  String get myThemeAutomatic => '自动';
+
+  @override
+  String get myThemeLight => '浅色';
+
+  @override
+  String get myThemeDark => '深色';
+
+  @override
+  String get myAccount => '账户';
+
+  @override
+  String get myManagePassword => '管理密码';
+
+  @override
+  String get myReferral => '推荐码';
+
+  @override
+  String get myContactUs => '联系我们';
+
+  @override
+  String get myHelpCenter => '帮助中心';
+
+  @override
+  String get myLogout => '退出登录';
+
+  @override
+  String get myLogoutConfirm => '确定要退出登录吗？';
+
+  @override
+  String get commonConfirm => '确认';
+
+  @override
+  String get commonComingSoon => '即将推出';
+
+  @override
+  String get contactName => '姓名';
+
+  @override
+  String get contactNamePlaceholder => '请输入姓名';
+
+  @override
+  String get contactEmail => '邮箱';
+
+  @override
+  String get contactEmailPlaceholder => '请输入邮箱';
+
+  @override
+  String get contactMessage => '留言';
+
+  @override
+  String get contactMessagePlaceholder => '请输入留言（至少5个字符）';
+
+  @override
+  String get contactSubmitSuccess => '消息发送成功！';
+
+  @override
+  String get contactSubmitError => '发送失败，请重试。';
+
+  @override
+  String get passwordChangeTitle => '修改密码';
+
+  @override
+  String get passwordCurrent => '当前密码';
+
+  @override
+  String get passwordNew => '新密码';
+
+  @override
+  String get passwordConfirm => '确认密码';
+
+  @override
+  String get passwordPlaceholderCurrent => '请输入当前密码';
+
+  @override
+  String get passwordPlaceholderNew => '请输入新密码';
+
+  @override
+  String get passwordPlaceholderConfirm => '请确认新密码';
+
+  @override
+  String get passwordForgot => '忘记密码？';
+
+  @override
+  String get passwordMismatch => '两次输入的密码不一致';
+
+  @override
+  String get passwordRuleLength => '8-128位字符';
+
+  @override
+  String get passwordRuleNumber => '至少1个数字';
+
+  @override
+  String get passwordRuleUpper => '至少1个大写字母';
+
+  @override
+  String get passwordUpdatedSuccess => '密码修改成功';
+
+  @override
+  String get accountProfilePicture => '头像';
+
+  @override
+  String get accountName => '姓名';
+
+  @override
+  String get accountGender => '性别';
+
+  @override
+  String get accountPhone => '手机号';
+
+  @override
+  String get accountEmail => '邮箱';
+
+  @override
+  String get referralLinkTitle => '你的推荐链接';
+
+  @override
+  String get referralShare => '分享';
+
+  @override
+  String get referralGenerate => '生成推荐码';
+
+  @override
+  String get referralCopied => '推荐链接已复制到剪贴板';
+
+  @override
+  String get referralHintLink => '分享推荐链接给朋友，好友注册成功后可获得奖励。';
+
+  @override
+  String get referralVerifyTitle => '员工验证';
+
+  @override
+  String get referralPlaceholderCorporateEmail => '企业邮箱地址';
+
+  @override
+  String get referralVerify => '验证';
+
+  @override
+  String get referralHintVerify => '验证企业邮箱以解锁员工福利。';
+
+  @override
+  String get subscriptionHeaderTitle => '升级您的体验';
+
+  @override
+  String get subscriptionFeaturesHeader => '计划功能';
+
+  @override
+  String get subscriptionCtaSubscribeNow => '立即订阅';
+
+  @override
+  String get subscriptionCtaChangeSubscription => '更改订阅';
+
+  @override
+  String get subscriptionCancelButton => '取消订阅';
+
+  @override
+  String get subscriptionCancelConfirmTitle => '取消订阅';
+
+  @override
+  String get subscriptionCancelConfirmMessage =>
+      '确定要取消订阅吗？您将在当前计费周期结束后失去高级功能的访问权限。';
+
+  @override
+  String get subscriptionCancelConfirmCancel => '保留订阅';
+
+  @override
+  String get subscriptionCancelConfirmOk => '取消订阅';
+
+  @override
+  String get billingMonthly => '按月计费';
+
+  @override
+  String get billingAnnually => '按年计费';
+
+  @override
+  String get trialBannerPrefix => '7天免费试用';
+
+  @override
+  String get trialBannerSuffix => '计划';
+
+  @override
+  String get featureDailyTests => '每日快速测试';
+
+  @override
+  String get featurePaperPortfolios => '模拟交易组合';
+
+  @override
+  String get featureAutomation => '策略自动化总数';
 }
 
 /// The translations for Chinese, as used in Hong Kong, using the Han script (`zh_Hant_HK`).
@@ -1288,4 +1686,203 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get authAutoLogin => '自動登錄';
+
+  @override
+  String get mySubscriptionPlan => '訂閱計劃';
+
+  @override
+  String get myLanguage => '語言';
+
+  @override
+  String get myTheme => '主題';
+
+  @override
+  String get myThemeAutomatic => '自動';
+
+  @override
+  String get myThemeLight => '淺色';
+
+  @override
+  String get myThemeDark => '深色';
+
+  @override
+  String get myAccount => '帳戶';
+
+  @override
+  String get myManagePassword => '管理密碼';
+
+  @override
+  String get myReferral => '推薦碼';
+
+  @override
+  String get myContactUs => '聯繫我們';
+
+  @override
+  String get myHelpCenter => '幫助中心';
+
+  @override
+  String get myLogout => '登出';
+
+  @override
+  String get myLogoutConfirm => '確定要登出嗎？';
+
+  @override
+  String get commonConfirm => '確認';
+
+  @override
+  String get commonComingSoon => '即將推出';
+
+  @override
+  String get contactName => '姓名';
+
+  @override
+  String get contactNamePlaceholder => '請輸入姓名';
+
+  @override
+  String get contactEmail => '電郵';
+
+  @override
+  String get contactEmailPlaceholder => '請輸入電郵';
+
+  @override
+  String get contactMessage => '留言';
+
+  @override
+  String get contactMessagePlaceholder => '請輸入留言（至少5個字符）';
+
+  @override
+  String get contactSubmitSuccess => '訊息發送成功！';
+
+  @override
+  String get contactSubmitError => '發送失敗，請重試。';
+
+  @override
+  String get passwordChangeTitle => '更改密碼';
+
+  @override
+  String get passwordCurrent => '目前密碼';
+
+  @override
+  String get passwordNew => '新密碼';
+
+  @override
+  String get passwordConfirm => '確認密碼';
+
+  @override
+  String get passwordPlaceholderCurrent => '請輸入目前密碼';
+
+  @override
+  String get passwordPlaceholderNew => '請輸入新密碼';
+
+  @override
+  String get passwordPlaceholderConfirm => '請確認新密碼';
+
+  @override
+  String get passwordForgot => '忘記密碼？';
+
+  @override
+  String get passwordMismatch => '兩次輸入的密碼不一致';
+
+  @override
+  String get passwordRuleLength => '8-128位字符';
+
+  @override
+  String get passwordRuleNumber => '至少1個數字';
+
+  @override
+  String get passwordRuleUpper => '至少1個大寫字母';
+
+  @override
+  String get passwordUpdatedSuccess => '密碼更改成功';
+
+  @override
+  String get accountProfilePicture => '頭像';
+
+  @override
+  String get accountName => '姓名';
+
+  @override
+  String get accountGender => '性別';
+
+  @override
+  String get accountPhone => '電話號碼';
+
+  @override
+  String get accountEmail => '電郵';
+
+  @override
+  String get referralLinkTitle => '你的推薦連結';
+
+  @override
+  String get referralShare => '分享';
+
+  @override
+  String get referralGenerate => '生成推薦碼';
+
+  @override
+  String get referralCopied => '推薦連結已複製到剪貼簿';
+
+  @override
+  String get referralHintLink => '分享推薦連結給朋友，好友註冊成功後可獲得獎勵。';
+
+  @override
+  String get referralVerifyTitle => '員工驗證';
+
+  @override
+  String get referralPlaceholderCorporateEmail => '企業電郵地址';
+
+  @override
+  String get referralVerify => '驗證';
+
+  @override
+  String get referralHintVerify => '驗證企業電郵以解鎖員工福利。';
+
+  @override
+  String get subscriptionHeaderTitle => '升級您的體驗';
+
+  @override
+  String get subscriptionFeaturesHeader => '計劃功能';
+
+  @override
+  String get subscriptionCtaSubscribeNow => '立即訂閱';
+
+  @override
+  String get subscriptionCtaChangeSubscription => '更改訂閱';
+
+  @override
+  String get subscriptionCancelButton => '取消訂閱';
+
+  @override
+  String get subscriptionCancelConfirmTitle => '取消訂閱';
+
+  @override
+  String get subscriptionCancelConfirmMessage =>
+      '確定要取消訂閱嗎？您將在當前計費週期結束後失去高級功能的訪問權限。';
+
+  @override
+  String get subscriptionCancelConfirmCancel => '保留訂閱';
+
+  @override
+  String get subscriptionCancelConfirmOk => '取消訂閱';
+
+  @override
+  String get billingMonthly => '按月計費';
+
+  @override
+  String get billingAnnually => '按年計費';
+
+  @override
+  String get trialBannerPrefix => '7天免費試用';
+
+  @override
+  String get trialBannerSuffix => '計劃';
+
+  @override
+  String get featureDailyTests => '每日快速測試';
+
+  @override
+  String get featurePaperPortfolios => '模擬交易組合';
+
+  @override
+  String get featureAutomation => '策略自動化總數';
 }

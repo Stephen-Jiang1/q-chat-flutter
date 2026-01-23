@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:q_chat_flutter/l10n/app_localizations.dart';
 
 import 'home/ui/home_page.dart';
+import 'my/ui/my_page.dart';
 
 /// 主Tab页面 - 对齐iOS端的底部导航栏
 class MainTabPage extends StatefulWidget {
@@ -19,7 +20,7 @@ class _MainTabPageState extends State<MainTabPage> {
     const HomePage(),           // AI助手
     const _PlaceholderPage(title: '持仓'), // TODO: 实现持仓页面
     const _PlaceholderPage(title: '跟单'), // TODO: 实现跟单页面
-    const _PlaceholderPage(title: '我的'), // TODO: 实现我的页面
+    const MyPage(),             // 我的
   ];
 
   @override

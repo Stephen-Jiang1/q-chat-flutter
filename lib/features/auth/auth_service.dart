@@ -188,4 +188,35 @@ class AuthService {
             : '重置密码失败';
     throw ApiException(statusCode: 200, message: msg, body: resp);
   }
+
+  /// Change password (requires old password).
+  ///
+  /// Mirrors iOS `AuthService.changePassword(old:new:)`:
+  /// POST `/account/change-password` with body `{ oldPassword, newPassword }`.
+  Future<void> changePassword({required String oldPassword, required String newPassword}) async {
+    final resp = await _apiClient.request<Map<String, dynamic>>(
+      Api.changePassword(),
+      body: {
+        'oldPassword': oldPassword,
+        'newPassword': newPassword,
+      },
+      decoder: (json) {
+        if (json is Map<String, dynamic>) return json;
+        if (json is Map<String, Object?>) return json.cast<String, dynamic>();
+        throw DecodingException(error: ArgumentError('Expected object json'));
+      },
+      allowEmptyBody: false,
+      suppressGlobalError: true,
+    );
+
+    final success = resp['success'] == true;
+    if (success) return;
+
+    final msg = (resp['message'] is String && (resp['message'] as String).isNotEmpty)
+        ? resp['message'] as String
+        : (resp['error'] is String && (resp['error'] as String).isNotEmpty)
+            ? resp['error'] as String
+            : '修改密码失败';
+    throw ApiException(statusCode: 200, message: msg, body: resp);
+  }
 }
